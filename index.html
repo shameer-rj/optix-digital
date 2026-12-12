@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPTIX DIGITAL — Vision Beyond Pixels | Digital Marketing & Brand Architecture</title>
+  
+  <!-- Custom Optix Digital Glossy Orange-Gold & Obsidian Black Geometric Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='og' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFC107'/%3E%3Cstop offset='50%25' stop-color='%23F04F06'/%3E%3Cstop offset='100%25' stop-color='%23C83200'/%3E%3C/linearGradient%3E%3ClinearGradient id='ob' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232D2D2D'/%3E%3Cstop offset='100%25' stop-color='%23080808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23FDEFE6'/%3E%3Cg fill='none' stroke-width='6.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath stroke='url(%23ob)' d='M32 42 H68 L54 62 M76 42 H88 L71 66'/%3E%3Cpath stroke='url(%23og)' d='M30 66 L16 42 H34 M62 42 L83 14 L106 54 L94 54'/%3E%3Cpath stroke='url(%23ob)' d='M88 78 H52 L66 58 M44 78 H32 L49 54'/%3E%3Cpath stroke='url(%23og)' d='M90 54 L104 78 H86 M58 78 L37 106 L14 66 L26 66'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: 'var(--bg-primary)',
+            surface: 'var(--bg-surface)',
+            surfaceLight: 'var(--bg-surface-light)',
+            offwhite: 'var(--text-primary)',
+            muted: 'var(--text-muted)',
+            acid: 'var(--accent)',
+            acidDark: 'var(--accent-dark)',
+            silver: 'var(--accent-soft)',
+            ember: 'var(--accent-gold)'
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'marquee': 'marquee 28s linear infinite',
+            'marquee-reverse': 'marqueeReverse 32s linear infinite',
+            'spin-slow': 'spin 18s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'lens-pulse': 'lensPulse 4s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            marqueeReverse: {
+              '0%': { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            lensPulse: {
+              '0%, 100%': { transform: 'scale(1) rotate(0deg)', opacity: '0.65' },
+              '50%': { transform: 'scale(1.06) rotate(12deg)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Dynamic Multi-Theme CSS Variables (Default: Cream #FDEFE6 + Bright Orange #F04F06 + Black #0E0E0E) */
+    :root {
+      --bg-primary: #FDEFE6;
+      --bg-surface: #FFF8F3;
+      --bg-surface-light: #F7DFD0;
+      --text-primary: #0E0E0E;
+      --text-muted: #574B44;
+      --accent: #F04F06;
+      --accent-dark: #C83E00;
+      --accent-soft: #FF8A3D;
+      --accent-gold: #F7931E;
+      --border-subtle: rgba(14, 14, 14, 0.12);
+      --nav-bg: #0E0E0E;
+      --nav-text: #FDEFE6;
+      --footer-bg: #0E0E0E;
+      --footer-text: #FDEFE6;
+      --card-shadow: 0 18px 45px rgba(14, 14, 14, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Subtle Grain Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Custom Cursor (Desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 9999px;
+        background-color: var(--accent);
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                    height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                    background-color 0.28s ease,
+                    border 0.28s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 14px rgba(240, 79, 6, 0.45);
+      }
+
+      .custom-cursor.cursor-link {
+        width: 44px;
+        height: 44px;
+        background-color: rgba(240, 79, 6, 0.14);
+        border: 1.5px solid var(--accent);
+        backdrop-filter: blur(2px);
+      }
+
+      .custom-cursor.cursor-label {
+        width: 96px;
+        height: 96px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+        color: #FFFFFF;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-align: center;
+        line-height: 1.1;
+        padding: 8px;
+        box-shadow: 0 10px 30px rgba(240, 79, 6, 0.35);
+      }
+    }
+
+    @media (hover: none) {
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
+    /* Optical Camera Lens Intro Animation (Hero) */
+    @keyframes lensApertureReveal {
+      0% {
+        opacity: 0;
+        filter: blur(18px);
+        transform: scale(1.18);
+        letter-spacing: 0.12em;
+      }
+      55% {
+        opacity: 0.85;
+        filter: blur(4px);
+        transform: scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+        letter-spacing: -0.04em;
+      }
+    }
+
+    @keyframes lensReticleZoom {
+      0% {
+        opacity: 0;
+        transform: scale(1.45) rotate(-35deg);
+      }
+      60% {
+        opacity: 0.9;
+        transform: scale(0.96) rotate(6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes lensFlashSweep {
+      0% {
+        transform: translateX(-120%) skewX(-20deg);
+        opacity: 0;
+      }
+      40% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateX(220%) skewX(-20deg);
+        opacity: 0;
+      }
+    }
+
+    .lens-title-focus {
+      animation: lensApertureReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .lens-title-focus-delay-1 {
+      opacity: 0;
+      animation: lensApertureReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    }
+
+    .lens-title-focus-delay-2 {
+      opacity: 0;
+      animation: lensApertureReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+    }
+
+    .lens-reticle-intro {
+      animation: lensReticleZoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .lens-flare-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lens-flare-sweep::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(240, 79, 6, 0.25), transparent);
+      animation: lensFlashSweep 2.4s ease-in-out 0.6s 1;
+      pointer-events: none;
+    }
+
+    /* Brand Gradient Text (Orange-to-Golden Gradient) */
+    .metallic-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 65%, var(--accent-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-cta-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(240, 79, 6, 0.28);
+    }
+    .brand-cta-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* High-Contrast Black Structural Sections (Navbar, Footer, Contrast Banners) */
+    .black-contrast-bar {
+      background-color: var(--nav-bg);
+      color: var(--nav-text);
+    }
+
+    .black-contrast-footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+    }
+
+    /* Barba.js-Style Curtain Wipe Transition */
+    .barba-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .barba-panel {
+      background: linear-gradient(180deg, #0E0E0E 0%, #1C1410 100%);
+      border-right: 1px solid rgba(240, 79, 6, 0.16);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .barba-panel:nth-child(2) { transition-delay: 0.04s; }
+    .barba-panel:nth-child(3) { transition-delay: 0.08s; }
+    .barba-panel:nth-child(4) { transition-delay: 0.12s; }
+    .barba-panel:nth-child(5) { transition-delay: 0.16s; }
+
+    .barba-curtain.entering .barba-panel {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+
+    .barba-curtain.leaving .barba-panel {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+
+    .barba-loader-badge {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      z-index: 9996;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .barba-loader-badge.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .barba-container {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .barba-container.is-transitioning {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Adaptive Card Surface */
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--accent);
+    }
+
+    .adaptive-border {
+      border-color: var(--border-subtle);
+    }
+
+    /* Outlined Display Text */
+    .text-stroke {
+      -webkit-text-stroke: 1.8px var(--text-primary);
+      color: transparent;
+      opacity: 0.72;
+    }
+
+    /* Image Hover Zoom */
+    .img-zoom-wrap {
+      overflow: hidden;
+    }
+    .img-zoom-wrap img {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .img-zoom-wrap img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-offwhite selection:bg-acid selection:text-white">
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom Interactive Cursor -->
+  <div id="customCursor" class="custom-cursor"></div>
+
+  <!-- Barba.js-Style Page Transition Curtain & Loader -->
+  <div id="barbaCurtain" class="barba-curtain" aria-hidden="true">
+    <div class="barba-panel"></div>
+    <div class="barba-panel"></div>
+    <div class="barba-panel"></div>
+    <div class="barba-panel"></div>
+    <div class="barba-panel"></div>
+  </div>
+  <div id="barbaLoader" class="barba-loader-badge" aria-hidden="true">
+    <div class="flex items-center gap-3 px-6 py-3 rounded-full bg-[#0E0E0E] border border-[#F04F06] shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#F04F06] animate-ping"></span>
+      <span id="barbaLoaderText" class="font-mono text-xs tracking-widest text-[#FDEFE6] uppercase">OPTIX // TRANSITION</span>
+    </div>
+  </div>
+
+  <!-- Persistent High-Contrast Black Top Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/10 black-contrast-bar backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo (Custom Interlocking Geometric Emblem in Brand Orange-Gold) -->
+      <a href="#/" data-route="/" class="flex items-center gap-3.5 group cursor-pointer" data-cursor="link">
+        <div id="headerLogoBox" class="w-11 h-11 rounded-xl bg-[#191919] border border-acid/50 flex items-center justify-center shadow-[0_0_20px_rgba(240,79,6,0.28)] transition-transform duration-300 group-hover:scale-105 p-1.5">
+          <!-- Custom Geometric Emblem or Admin-Uploaded Logo -->
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none text-[#FDEFE6]">
+            OPTIX<span class="text-acid">.</span>DIGITAL
+          </span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-[#FDEFE6]/65 uppercase mt-0.5">Vision Beyond Pixels</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/[0.06] border border-white/10 px-2 py-1.5 rounded-full">
+        <a href="#/" data-route="/" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">Home</a>
+        <a href="#/about" data-route="/about" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">About</a>
+        <a href="#/services" data-route="/services" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">Services</a>
+        <a href="#/work" data-route="/work" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">Portfolio</a>
+        <a href="#/team" data-route="/team" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5">
+          <span>Team</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-acid text-white font-bold">PRO</span>
+        </a>
+        <a href="#/privacy" data-route="/privacy" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">Privacy</a>
+        <a href="#/contact" data-route="/contact" data-cursor="link" class="nav-link px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all">Contact</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Trigger (Admin button hidden from public visitors) -->
+      <div class="flex items-center gap-2">
+        <a href="#/contact" data-route="/contact" data-cursor="link" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider transition-all duration-300">
+          <span>Start a Project</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden w-11 h-11 rounded-full bg-white/10 border border-white/15 flex flex-col items-center justify-center gap-1.5 text-[#FDEFE6] hover:border-acid transition-colors">
+          <span class="w-5 h-0.5 bg-current transition-transform duration-300" id="burgerTop"></span>
+          <span class="w-5 h-0.5 bg-current transition-opacity duration-300" id="burgerMid"></span>
+          <span class="w-3.5 h-0.5 bg-acid self-end mr-3 transition-transform duration-300" id="burgerBot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-40 bg-[#0E0E0E]/98 backdrop-blur-2xl text-[#FDEFE6] flex flex-col justify-between px-6 pt-28 pb-10 translate-y-[-100%] transition-transform duration-500 ease-out lg:hidden overflow-y-auto">
+    <div class="flex flex-col gap-2">
+      <span class="font-mono text-xs text-acid uppercase tracking-widest mb-1">// NAVIGATION</span>
+      <a href="#/" data-route="/" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">01. Home</a>
+      <a href="#/about" data-route="/about" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">02. About Us</a>
+      <a href="#/services" data-route="/services" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">03. Services</a>
+      <a href="#/work" data-route="/work" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">04. Portfolio</a>
+      <a href="#/team" data-route="/team" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold text-acid hover:text-white transition-colors py-1">05. Team & Solo Work</a>
+      <a href="#/privacy" data-route="/privacy" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">06. Privacy Policy</a>
+      <a href="#/contact" data-route="/contact" class="mobile-nav-link font-display text-3xl sm:text-4xl font-extrabold hover:text-acid transition-colors py-1">07. Contact Us</a>
+    </div>
+
+    <div id="mobileSocialFooter" class="border-t border-white/10 pt-6 mt-6"></div>
+  </div>
+
+  <!-- Main Barba-Style Dynamic View Wrapper -->
+  <main id="barbaWrapper" class="pt-20 min-h-screen">
+    <div id="barbaContainer" class="barba-container">
+      <!-- Dynamic Page Content Injected Here -->
+    </div>
+  </main>
+
+  <!-- Floating WhatsApp Concierge Plugin -->
+  <div id="whatsappPlugin" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[65] flex flex-col items-end">
+    <div id="waChatPopup" class="hidden mb-3 w-[320px] sm:w-[350px] rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/40 shadow-[0_20px_60px_rgba(14,14,14,0.65)] overflow-hidden transition-all duration-300">
+      <div class="bg-gradient-to-r from-[#0E0E0E] via-[#261409] to-[#0E0E0E] p-4 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="relative w-10 h-10 rounded-full bg-[#1B1B1B] border border-acid/60 flex items-center justify-center p-1.5">
+            <svg class="w-full h-full" viewBox="0 0 120 120" fill="none">
+              <g stroke="#F04F06" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 44 H68 L55 63 M77 44 H89 L71 70 M31 68 L16 44 M62 44 L83 14 L106 55 L95 55"/>
+                <path d="M104 76 H52 L65 57 M43 76 H31 L49 50 M89 52 L104 76 M58 76 L37 106 L14 65 L25 65"/>
+              </g>
+            </svg>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0E0E0E]"></span>
+          </div>
+          <div>
+            <p class="font-display font-bold text-sm text-[#FDEFE6]">Optix Digital Concierge</p>
+            <p class="font-mono text-[10px] text-emerald-400">● Online • Replies in ~3 mins</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleWhatsAppWidget()" aria-label="Close WhatsApp Chat" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-[#FDEFE6] flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 bg-[#141414]">
+        <div class="p-3.5 rounded-2xl rounded-tl-none bg-[#1F1F1F] border border-white/10 text-xs text-[#FDEFE6]/90 leading-relaxed">
+          Assalam-o-Alaikum & Welcome to <strong class="text-acid">Optix Digital</strong>! How can our growth & creative team scale your brand today?
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setWaPreset('Hi Optix Digital! I want to discuss Paid Ads & Lead Generation.')" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#1F1F1F] border border-white/10 text-[#FDEFE6]/80 hover:border-acid hover:text-acid transition-colors">Paid Ads & ROAS</button>
+          <button type="button" onclick="setWaPreset('Hi Optix Digital! I need a custom Website & Brand Identity.')" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#1F1F1F] border border-white/10 text-[#FDEFE6]/80 hover:border-acid hover:text-acid transition-colors">Web & Branding</button>
+          <button type="button" onclick="setWaPreset('Hi Optix Digital! Looking for full Social Media Management.')" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#1F1F1F] border border-white/10 text-[#FDEFE6]/80 hover:border-acid hover:text-acid transition-colors">Social Media Growth</button>
+        </div>
+
+        <form onsubmit="launchWhatsAppChat(event)" class="flex items-center gap-2 pt-1">
+          <input id="waMessageInput" type="text" placeholder="Type your message..." value="Hi Optix Digital! I'd like to book a free strategy call." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#1F1F1F] border border-white/15 text-xs text-[#FDEFE6] focus:outline-none focus:border-emerald-400" />
+          <button type="submit" aria-label="Send on WhatsApp" class="px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-[#0E0E0E] font-display font-bold text-xs flex items-center gap-1.5 transition-colors shrink-0">
+            <span>Send</span>
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" onclick="toggleWhatsAppWidget()" data-cursor="link" aria-label="Chat with Optix Digital on WhatsApp" class="group flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-full bg-[#0E0E0E] text-[#FDEFE6] border border-[#25D366]/55 hover:border-[#25D366] shadow-[0_10px_35px_rgba(14,14,14,0.35)] transition-all duration-300">
+      <div class="hidden sm:flex flex-col text-left">
+        <span class="font-mono text-[10px] text-emerald-400 uppercase tracking-wider leading-none">WhatsApp Direct</span>
+        <span class="font-display font-bold text-xs text-[#FDEFE6] mt-0.5">Chat With Optix</span>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-[#25D366] text-[#0E0E0E] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.273c-.246.693-1.43 1.326-1.994 1.409-.513.076-1.162.108-1.875-.118-.433-.138-.988-.321-1.699-.628-2.989-1.29-4.941-4.301-5.091-4.5-.149-.199-1.216-1.618-1.216-3.086 0-1.468.769-2.189 1.042-2.488.273-.299.596-.374.795-.374.199 0 .398.002.572.01.183.009.429-.07.671.512.248.597.844 2.065.918 2.214.075.15.125.324.025.523-.1.199-.149.324-.298.498-.149.174-.313.389-.447.523-.149.149-.304.311-.131.609.174.299.772 1.274 1.658 2.063 1.139 1.015 2.099 1.33 2.398 1.479.298.149.472.125.646-.075.174-.199.746-.871.945-1.17.199-.299.398-.249.671-.149.273.1 1.739.82 2.037.97.298.149.497.224.571.348.075.125.075.722-.171 1.415z"/>
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- Case Study Quick-View Modal -->
+  <div id="projectModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-xl">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface text-offwhite border border-acid/30 p-6 sm:p-10 shadow-2xl">
+      <button id="closeProjectModal" class="sticky top-0 float-right z-10 w-10 h-10 rounded-full bg-[#0E0E0E] border border-white/15 text-[#FDEFE6] hover:bg-acid hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="adminToast" class="fixed top-24 right-5 z-[9998] hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid shadow-2xl font-mono text-xs">
+    <span class="w-2.5 h-2.5 rounded-full bg-acid"></span>
+    <span id="adminToastText">Changes saved & published live!</span>
+  </div>
+
+  <!-- Persistent Black Contrast Multi-Column Agency Footer -->
+  <footer id="globalFooter" class="border-t border-white/10 black-contrast-footer pt-20 pb-12 mt-24">
+    <!-- Rendered dynamically from live site state -->
+  </footer>
+
+  <!-- Application Data, CMS State Store, Theme Switcher, Admin Panel & ZIP Packager -->
+  <script>
+    // =========================================================================
+    // 1. MULTI-THEME PRESETS (Default: Cream #FDEFE6 + Bright Orange #F04F06 + Black #0E0E0E)
+    // =========================================================================
+    const COLOR_THEMES = {
+      'cream-orange': {
+        id: 'cream-orange',
+        name: 'Cream & Bright Orange (Signature)',
+        badge: 'DEFAULT BRAND',
+        swatches: ['#FDEFE6', '#F04F06', '#0E0E0E'],
+        vars: {
+          '--bg-primary': '#FDEFE6',
+          '--bg-surface': '#FFF8F3',
+          '--bg-surface-light': '#F6DDD0',
+          '--text-primary': '#0E0E0E',
+          '--text-muted': '#574B44',
+          '--accent': '#F04F06',
+          '--accent-dark': '#C93E00',
+          '--accent-soft': '#FF8A3D',
+          '--accent-gold': '#F7931E',
+          '--border-subtle': 'rgba(14, 14, 14, 0.13)',
+          '--nav-bg': '#0E0E0E',
+          '--nav-text': '#FDEFE6',
+          '--footer-bg': '#0E0E0E',
+          '--footer-text': '#FDEFE6',
+          '--card-shadow': '0 18px 45px rgba(14, 14, 14, 0.06)'
+        }
+      },
+      'charcoal-orange': {
+        id: 'charcoal-orange',
+        name: 'Charcoal Orange Dark',
+        badge: 'DARK EDITION',
+        swatches: ['#0E0E0E', '#F04F06', '#FDEFE6'],
+        vars: {
+          '--bg-primary': '#0E0E0E',
+          '--bg-surface': '#171717',
+          '--bg-surface-light': '#241B16',
+          '--text-primary': '#FDEFE6',
+          '--text-muted': '#A89B93',
+          '--accent': '#F04F06',
+          '--accent-dark': '#C93E00',
+          '--accent-soft': '#FF9248',
+          '--accent-gold': '#F7931E',
+          '--border-subtle': 'rgba(253, 239, 230, 0.12)',
+          '--nav-bg': '#080808',
+          '--nav-text': '#FDEFE6',
+          '--footer-bg': '#080808',
+          '--footer-text': '#FDEFE6',
+          '--card-shadow': '0 20px 50px rgba(0, 0, 0, 0.45)'
+        }
+      },
+      'midnight-blue': {
+        id: 'midnight-blue',
+        name: 'Midnight Blue & Ice',
+        badge: 'COOL TECH',
+        swatches: ['#050914', '#63A4FF', '#F2F6FC'],
+        vars: {
+          '--bg-primary': '#050914',
+          '--bg-surface': '#0B1222',
+          '--bg-surface-light': '#121D36',
+          '--text-primary': '#F2F6FC',
+          '--text-muted': '#8A9BB8',
+          '--accent': '#63A4FF',
+          '--accent-dark': '#3B7DD8',
+          '--accent-soft': '#CBD9EC',
+          '--accent-gold': '#38BDF8',
+          '--border-subtle': 'rgba(157, 196, 255, 0.14)',
+          '--nav-bg': '#03060E',
+          '--nav-text': '#F2F6FC',
+          '--footer-bg': '#03060E',
+          '--footer-text': '#F2F6FC',
+          '--card-shadow': '0 20px 50px rgba(0, 0, 0, 0.5)'
+        }
+      },
+      'slate-purple': {
+        id: 'slate-purple',
+        name: 'Slate Purple Editorial',
+        badge: 'CREATIVE STUDIO',
+        swatches: ['#0D0B18', '#9D5CFF', '#F6F3FF'],
+        vars: {
+          '--bg-primary': '#0D0B18',
+          '--bg-surface': '#161229',
+          '--bg-surface-light': '#221C3D',
+          '--text-primary': '#F6F3FF',
+          '--text-muted': '#9F97BE',
+          '--accent': '#9D5CFF',
+          '--accent-dark': '#7936E0',
+          '--accent-soft': '#D0B5FF',
+          '--accent-gold': '#EC4899',
+          '--border-subtle': 'rgba(208, 181, 255, 0.14)',
+          '--nav-bg': '#080610',
+          '--nav-text': '#F6F3FF',
+          '--footer-bg': '#080610',
+          '--footer-text': '#F6F3FF',
+          '--card-shadow': '0 20px 50px rgba(0, 0, 0, 0.5)'
+        }
+      },
+      'emerald-dark': {
+        id: 'emerald-dark',
+        name: 'Emerald Dark Luxury',
+        badge: 'FINTECH & LUXURY',
+        swatches: ['#06110E', '#10B981', '#ECFDF5'],
+        vars: {
+          '--bg-primary': '#06110E',
+          '--bg-surface': '#0D1F1A',
+          '--bg-surface-light': '#142E27',
+          '--text-primary': '#ECFDF5',
+          '--text-muted': '#8FB3A8',
+          '--accent': '#10B981',
+          '--accent-dark': '#059669',
+          '--accent-soft': '#6EE7B7',
+          '--accent-gold': '#F59E0B',
+          '--border-subtle': 'rgba(110, 231, 183, 0.14)',
+          '--nav-bg': '#030A08',
+          '--nav-text': '#ECFDF5',
+          '--footer-bg': '#030A08',
+          '--footer-text': '#ECFDF5',
+          '--card-shadow': '0 20px 50px rgba(0, 0, 0, 0.5)'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. DEFAULT PERSISTENT SITE DATABASE (Editable via Admin Panel)
+    // =========================================================================
+    const DEFAULT_SITE_DATA = {
+      activeTheme: 'cream-orange',
+      brandLogoUrl: '', // Empty uses crisp custom geometric SVG emblem; uploading an image replaces it globally
+      contact: {
+        email: 'hello@optixdigital.agency',
+        privacyEmail: 'privacy@optixdigital.agency',
+        whatsappNumber: '923001234567',
+        xUrl: 'https://x.com/optixdigital00',
+        xHandle: '@optixdigital00',
+        instagramUrl: 'https://www.instagram.com/optixdigital00/',
+        instagramHandle: '@optixdigital00',
+        facebookUrl: 'https://www.facebook.com/people/Optix-Digital/61597022344094/',
+        facebookHandle: 'Optix Digital',
+        locations: [
+          { city: 'Dubai', address: 'Building 7, Dubai Design District (d3)' },
+          { city: 'London', address: '84 Redchurch Street, Shoreditch' },
+          { city: 'Lahore', address: 'Block G, Johar Town Tech Hub' }
+        ]
+      },
+      pages: {
+        home: {
+          eyebrow: 'OPTIX DIGITAL // FULL-SERVICE MARKETING AGENCY',
+          heroLine1: 'SHARP VISION.',
+          heroLine2: 'RELENTLESS',
+          heroLine3: 'MARKET SCALE',
+          heroSubtitle: 'Optix Digital is a complete 360° digital marketing & brand architecture agency. We combine high-converting Meta & Google ad engines, viral social storytelling, SEO, and bespoke web experiences to scale ambitious businesses.',
+          stats: [
+            { label: 'BRANDS SCALED', value: '140', suffix: '+', sub: 'Across 14 Global Markets' },
+            { label: 'CLIENT REVENUE', value: '85', prefix: '$', suffix: 'M+', sub: 'Verified Attributed Growth' },
+            { label: 'BLENDED ROAS', value: '4.2', suffix: 'x', sub: 'Paid Social & Search Avg' },
+            { label: 'INDUSTRY AWARDS', value: '26', suffix: '', sub: 'Awwwards, FWA & Red Dot' }
+          ]
+        },
+        about: {
+          headline: 'BUILT FOR BRANDS THAT REFUSE TO BLEND IN.',
+          intro: 'Traditional agencies split creative and performance into warring silos—leaving you with pretty websites that don’t sell, or generic ads that erode brand equity. Optix Digital was founded to unite precision brand design with relentless revenue engineering.',
+          heroImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80',
+          thesisTitle: 'Taste is a Performance Multiplier.',
+          thesisBody: 'In an era of algorithmic noise, sharp visual identity, cultural intuition, and obsessive craft are the ultimate competitive moats. When your brand looks and moves like a category leader, every ad dollar works twice as hard.'
+        },
+        services: {
+          headline: 'END-TO-END GROWTH ARCHITECTURE.',
+          intro: 'Explore our specialized digital marketing practice areas below or configure a custom multi-pod sprint using our live investment estimator.'
+        },
+        contact: {
+          headline: 'LET’S BUILD SOMETHING ICONIC.',
+          intro: 'Tell us about your growth targets, product launch, or brand transformation. A founding partner responds within 24 business hours—or message us instantly on WhatsApp.'
+        },
+        privacy: {
+          lastUpdated: 'DECEMBER 2026',
+          sections: [
+            {
+              title: '01. Information We Collect',
+              body: 'Optix Digital ("we," "our," or "us") respects your privacy and is committed to protecting personal data shared through our website, discovery forms, and WhatsApp concierge channels. When you submit a project brief or request a strategy consultation, we may collect your name, business email address, phone/WhatsApp number, company URL, and project requirements.'
+            },
+            {
+              title: '02. How We Use Your Information',
+              body: 'We use your information strictly to prepare tailored marketing proposals, media audits, and sprint scope estimates; to communicate with you directly via email or WhatsApp; and to analyze aggregated website performance metrics. We never sell, rent, or trade your personal or business contact data.'
+            },
+            {
+              title: '03. Advertising Pixels, Cookies & Analytics',
+              body: 'As a digital performance agency, we utilize first-party analytics and privacy-compliant conversion tracking (such as Meta Conversions API and Google Analytics 4) solely to measure campaign effectiveness.'
+            },
+            {
+              title: '04. Client Confidentiality & NDAs',
+              body: 'All brand assets, ad account metrics, proprietary product roadmaps, and financial KPIs shared with Optix Digital are treated as strictly confidential. Mutual Non-Disclosure Agreements (NDAs) are available upon request.'
+            }
+          ]
+        }
+      },
+      services: [
+        {
+          id: 'srv-1',
+          num: '01',
+          title: 'Brand Architecture & Visual Identity',
+          tagline: 'Positioning that commands category authority.',
+          description: 'We strip away generic corporate noise to build unmistakable brand worlds—from verbal positioning and naming to modular design systems built for digital-first culture.',
+          deliverables: ['Brand Positioning & Market Audit', 'Visual Identity & Typography Systems', 'Design Guidelines & Brand Books', 'Packaging & Physical Touchpoints'],
+          timeline: '4 – 6 Weeks',
+          basePrice: 12000
+        },
+        {
+          id: 'srv-2',
+          num: '02',
+          title: 'Performance Marketing & Paid Media',
+          tagline: 'Algorithmic precision paired with thumb-stopping creative.',
+          description: 'Media buying is only as strong as the creative feeding the algorithm. We unite full-funnel Meta, Google, TikTok, and YouTube campaigns with rapid weekly creative sprints.',
+          deliverables: ['Paid Social (Meta, TikTok, LinkedIn)', 'Google Search, Shopping & PMax', 'Weekly Ad Creative Production', 'Server-Side Attribution & Tracking'],
+          timeline: 'Ongoing / 90-Day Sprint',
+          basePrice: 9500
+        },
+        {
+          id: 'srv-3',
+          num: '03',
+          title: 'Creative Web Design & Interactive Dev',
+          tagline: 'Awwwards-caliber digital flagships engineered to convert.',
+          description: 'We craft bespoke, ultra-fast websites with fluid Barba-style page transitions, kinetic typography, and conversion-focused UX architecture.',
+          deliverables: ['UX Research & Wireframe Architecture', 'Editorial UI Design & Prototypes', 'Custom Frontend & Motion Engineering', 'Headless CMS & E-Commerce Builds'],
+          timeline: '6 – 10 Weeks',
+          basePrice: 16000
+        },
+        {
+          id: 'srv-4',
+          num: '04',
+          title: '3D Motion, CGI & Content Labs',
+          tagline: 'Hyper-real visuals that make scrolling impossible.',
+          description: 'From photorealistic 3D product films and mixed-reality CGI billboards to founder-led social storytelling, our studio produces culture-shaping visual assets.',
+          deliverables: ['3D Product Renders & Launch Films', 'Mixed-Reality OOH & CGI Campaigns', 'Short-Form Vertical Video Engines', 'Art Direction & Campaign Shoots'],
+          timeline: '3 – 5 Weeks',
+          basePrice: 11000
+        },
+        {
+          id: 'srv-5',
+          num: '05',
+          title: 'Technical SEO & Conversion Optimization (CRO)',
+          tagline: 'Turning existing traffic into compounding revenue.',
+          description: 'We audit every micro-interaction in your funnel—deploying heatmap intelligence, A/B split testing, and programmatic SEO to maximize revenue per visitor.',
+          deliverables: ['Full-Funnel UX & Analytics Audit', 'High-Converting Landing Page Sprints', 'A/B & Multivariate Split Testing', 'Programmatic & Technical SEO'],
+          timeline: '4 – 8 Weeks',
+          basePrice: 8000
+        }
+      ],
+      awards: [
+        { id: 'aw-1', year: '2026', title: 'Site of the Day & Developer Award', org: 'Awwwards', project: 'Kinetix Motors Flagship' },
+        { id: 'aw-2', year: '2026', title: 'Red Dot Brand & Communication Design', org: 'Red Dot Germany', project: 'Aether Acoustics Identity' },
+        { id: 'aw-3', year: '2025', title: 'Best E-Commerce ROAS Scale Campaign', org: 'MENA Digital Awards', project: 'Velour Botanics ($14.2M)' },
+        { id: 'aw-4', year: '2025', title: 'FWA of the Day — Interactive Architecture', org: 'The FWA', project: 'Solaris Real Estate Portal' }
+      ],
+      projects: [
+        {
+          id: 'kinetix-ev',
+          title: 'KINETIX MOTORS',
+          client: 'Kinetix Electric Vehicles',
+          category: 'Web & Dev',
+          year: '2026',
+          metric: '+310% Pre-Orders',
+          secondaryMetric: '1.4s Load / 99 Lighthouse',
+          featured: true,
+          tags: ['Creative Dev', '3D Configurator', 'Brand Launch'],
+          image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Reinventing the digital flagship for a next-generation hyper-EV marque with real-time telemetry storytelling and interactive trim customization.',
+          challenge: 'Kinetix needed to launch their flagship electric grand tourer globally without physical dealerships, requiring an ultra-visceral web experience capable of converting $120K+ reservations online.',
+          solution: 'We engineered an editorial digital showroom combining fluid scroll choreography, custom shader lighting previews, and a frictionless 3-step reservation funnel.',
+          results: ['14,200+ paid reservations in 30 days', '+310% increase in qualified test-drive bookings', 'Awwwards Site of the Day & Developer Award']
+        },
+        {
+          id: 'velour-botanics',
+          title: 'VELOUR BOTANICS',
+          client: 'Velour Luxury Skincare',
+          category: 'Performance Ads',
+          year: '2025',
+          metric: '4.6x Blended ROAS',
+          secondaryMetric: '$14.2M Attributed Rev',
+          featured: true,
+          tags: ['Paid Social', 'TikTok Creative Lab', 'CRO'],
+          image: 'https://images.unsplash.com/photo-1618331835717-801e976710b2?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Full-funnel paid acquisition architecture and high-velocity UGC creative testing that scaled a boutique skincare label into a category leader.',
+          challenge: 'Rising CAC on Meta and creative fatigue stalled Velour’s growth at $180K/month despite strong repeat customer retention.',
+          solution: 'Optix deployed a weekly modular creative sprint producing 28 data-backed video hooks per month paired with custom advertorial landing pages.',
+          results: ['4.6x blended ROAS across Meta & TikTok', '-42% reduction in Customer Acquisition Cost', '3.4x lift in subscription bundle AOV']
+        },
+        {
+          id: 'aether-audio',
+          title: 'AETHER ACOUSTICS',
+          client: 'Aether Studio Hardware',
+          category: 'Branding',
+          year: '2026',
+          metric: '+240% Brand Recall',
+          secondaryMetric: 'Global Retail Rollout',
+          featured: true,
+          tags: ['Brand Architecture', 'Packaging', 'Design System'],
+          image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Complete visual identity, industrial packaging system, and sonic brand guidelines for Berlin-based spatial audio pioneers.',
+          challenge: 'Aether’s hardware outperformed competitors acoustically, yet their visual identity looked overly technical and failed to resonate with lifestyle audiophiles.',
+          solution: 'We crafted a luxury design language inspired by precision anodized hardware and Swiss typographic grids.',
+          results: ['Stocked in 45+ flagship design stores worldwide', '+240% organic brand search volume lift', 'Red Dot Design Award Winner 2026']
+        },
+        {
+          id: 'nova-protocol',
+          title: 'NOVA QUANTUM',
+          client: 'Nova AI Infrastructure',
+          category: '3D & Motion',
+          year: '2026',
+          metric: '$48M Series B Raised',
+          secondaryMetric: '4.2M Launch Views',
+          featured: true,
+          tags: ['3D Motion Film', 'Interactive Web', 'Product Launch'],
+          image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Cinematic 3D keynote film and interactive enterprise platform translating complex neural compute clusters into intuitive visual metaphors.',
+          challenge: 'Enterprise buyers struggled to grasp Nova’s distributed GPU orchestration architecture during high-stakes sales cycles.',
+          solution: 'Our 3D & Motion lab produced a 90-second photorealistic launch film integrated directly into an interactive web product tour.',
+          results: ['4.2M organic launch video impressions', '68% shorter enterprise demo-to-close cycle', 'Featured in TechCrunch & Wired']
+        },
+        {
+          id: 'solaris-estates',
+          title: 'SOLARIS ARCHITECTS',
+          client: 'Solaris Ultra-Prime Real Estate',
+          category: 'Web & Dev',
+          year: '2025',
+          metric: '$92M Property Sold',
+          secondaryMetric: '6.8% Lead Conversion',
+          featured: false,
+          tags: ['Editorial Web', 'Interactive Maps', 'SEO'],
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Bespoke architectural showcase and private investor portal for sustainable residences in Dubai and Riyadh.',
+          challenge: 'High-net-worth international buyers required immersive architectural context and private virtual walkthroughs before flying in.',
+          solution: 'Built a tactile editorial platform featuring sun-path simulations, floorplan explorers, and private concierge booking.',
+          results: ['$92M in off-plan penthouse sales attributed', '6.8% visitor-to-private-viewing conversion', 'FWA of the Day Winner']
+        },
+        {
+          id: 'pulse-athletics',
+          title: 'PULSE RUN CLUB',
+          client: 'Pulse Performance Apparel',
+          category: 'Performance Ads',
+          year: '2026',
+          metric: '5.1x Launch ROAS',
+          secondaryMetric: '85K Community Members',
+          featured: false,
+          tags: ['Omnichannel Growth', 'Influencer Seeding', 'Retention'],
+          image: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=80',
+          summary: 'Community-first growth engine blending Strava club activations, paid social storytelling, and automated retention flows.',
+          challenge: 'Breaking into the saturated technical running apparel market against legacy sportswear giants.',
+          solution: 'Turned real urban run clubs in London and Dubai into live content engines fueling hyper-targeted paid acquisition.',
+          results: ['Sold out 3 consecutive capsule drops in <4 hours', '5.1x blended ROAS across paid channels', '44% 90-day repeat purchase rate']
+        }
+      ],
+      team: [
+        {
+          id: 'zayd-tariq',
+          name: 'Zayd Tariq',
+          role: 'Founder & Executive Creative Director',
+          department: 'Leadership & Brand',
+          location: 'Dubai / Lahore',
+          experience: '11+ Years',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+          quote: 'Great marketing doesn’t interrupt culture—it becomes the benchmark culture measures itself against.',
+          bio: 'Zayd founded Optix Digital after leading brand transformation initiatives across London and Dubai. He specializes in turning ambitious challenger startups into category-defining luxury and tech icons.',
+          specialties: ['Brand Architecture', 'Creative Direction', 'Go-To-Market Strategy', 'Design Systems'],
+          awards: ['3x Awwwards Jury Member', 'Forbes 30 Under 30 Nominee', 'D&AD Graphite Pencil'],
+          metrics: [
+            { label: 'Brands Launched', value: '65+' },
+            { label: 'Client Valuation', value: '$420M+' },
+            { label: 'Design Awards', value: '18' }
+          ],
+          portfolioProjects: [
+            {
+              title: 'Aether Acoustics Global Rebrand',
+              role: 'Executive Creative Director',
+              year: '2026',
+              impact: '+240% Brand Recall & Red Dot Award',
+              image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80',
+              description: 'Directed the end-to-end visual identity, industrial packaging, and flagship retail launch across Berlin, Tokyo, and London.'
+            },
+            {
+              title: 'Kinetix EV Launch Manifesto & Film',
+              role: 'Creative Lead',
+              year: '2026',
+              impact: '14,200+ Vehicle Reservations',
+              image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1000&q=80',
+              description: 'Crafted the brand narrative, keynote stage visual system, and digital flagship art direction.'
+            }
+          ]
+        },
+        {
+          id: 'elena-vance',
+          name: 'Elena Vance',
+          role: 'Head of Performance & Growth',
+          department: 'Paid Media & Analytics',
+          location: 'London, UK',
+          experience: '9+ Years',
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80',
+          quote: 'Creative is the new targeting. When data science directs storytelling, scale becomes predictable.',
+          bio: 'Former growth lead at two European unicorns, Elena architects multi-million-dollar paid acquisition engines across Meta, TikTok, Google, and programmatic channels.',
+          specialties: ['Paid Social Scaling', 'Creative Testing Frameworks', 'Attribution Modeling', 'CRO & Funnels'],
+          awards: ['European Search Awards Winner', 'Meta Agency Partner Speaker'],
+          metrics: [
+            { label: 'Ad Spend Managed', value: '$42M+' },
+            { label: 'Avg Client ROAS', value: '4.3x' },
+            { label: 'CAC Reduction', value: '-38%' }
+          ],
+          portfolioProjects: [
+            {
+              title: 'Velour Botanics $14M Scale-Up',
+              role: 'Head of Growth',
+              year: '2025',
+              impact: '4.6x Blended ROAS / -42% CAC',
+              image: 'https://images.unsplash.com/photo-1618331835717-801e976710b2?auto=format&fit=crop&w=1000&q=80',
+              description: 'Engineered a modular UGC creative testing pipeline and high-converting advertorial funnels scaling monthly spend from $40K to $380K.'
+            }
+          ]
+        },
+        {
+          id: 'marcus-chen',
+          name: 'Marcus Chen',
+          role: 'Lead Creative Technologist',
+          department: 'Web & Interactive Dev',
+          location: 'London / Remote',
+          experience: '8+ Years',
+          avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+          quote: 'Latency kills emotion. Every transition, shader, and micro-interaction should feel physical at 120fps.',
+          bio: 'Marcus bridges high-fashion editorial design and bleeding-edge frontend engineering. Specializing in WebGL, Barba.js choreography, and headless commerce.',
+          specialties: ['Creative Frontend', 'WebGL & Three.js', 'Barba Transitions', 'Performance Engineering'],
+          awards: ['6x Awwwards SOTD', '4x FWA of the Day'],
+          metrics: [
+            { label: 'Awwwards Won', value: '14' },
+            { label: 'Lighthouse Avg', value: '98/100' },
+            { label: 'Interactive Builds', value: '50+' }
+          ],
+          portfolioProjects: [
+            {
+              title: 'Kinetix Real-Time Web Configurator',
+              role: 'Lead Creative Developer',
+              year: '2026',
+              impact: '99 Lighthouse Score & SOTD',
+              image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1000&q=80',
+              description: 'Built a lightweight interactive vehicle showcase with seamless page transitions and instant trim switching.'
+            }
+          ]
+        },
+        {
+          id: 'ayesha-khan',
+          name: 'Ayesha Khan',
+          role: 'Head of Brand Strategy & Narrative',
+          department: 'Strategy & Copy',
+          location: 'Lahore / Dubai',
+          experience: '8+ Years',
+          avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=900&q=80',
+          quote: 'Before you design a single pixel, you must sharpen the idea until it cuts through indifference.',
+          bio: 'Ayesha leads cultural insight, brand positioning, and verbal identity at Optix Digital, crafting brand voices that command loyalty.',
+          specialties: ['Cultural Insight', 'Verbal Identity', 'Campaign Concepting', 'Consumer Psychology'],
+          awards: ['Cannes Lions Young Lions Finalist', 'MENA Effie Gold Winner'],
+          metrics: [
+            { label: 'Brand Playbooks', value: '45+' },
+            { label: 'Viral Campaigns', value: '22' },
+            { label: 'Conversion Lift', value: '+64%' }
+          ],
+          portfolioProjects: [
+            {
+              title: 'Velour "Skin Without Filter" Manifesto',
+              role: 'Lead Brand Strategist',
+              year: '2025',
+              impact: '18M Organic Views & +190% Traffic',
+              image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=80',
+              description: 'Authored the contrarian brand positioning and creator manifesto that redefined Velour’s market category.'
+            }
+          ]
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'optix_digital_cms_v1';
+    const AUTH_CREDS_KEY = 'optix_digital_admin_creds_v1';
+    const AUTH_SESSION_KEY = 'optix_digital_admin_logged_in';
+
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_SITE_DATA)),
+          ...parsed,
+          contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) },
+          pages: {
+            home: { ...DEFAULT_SITE_DATA.pages.home, ...(parsed.pages?.home || {}) },
+            about: { ...DEFAULT_SITE_DATA.pages.about, ...(parsed.pages?.about || {}) },
+            services: { ...DEFAULT_SITE_DATA.pages.services, ...(parsed.pages?.services || {}) },
+            contact: { ...DEFAULT_SITE_DATA.pages.contact, ...(parsed.pages?.contact || {}) },
+            privacy: { ...DEFAULT_SITE_DATA.pages.privacy, ...(parsed.pages?.privacy || {}) }
+          }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+      }
+    }
+
+    let SITE_DATA = loadSiteData();
+
+    function saveSiteData(notifyMsg = 'Changes saved & live across all pages!') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_DATA));
+      } catch (e) {
+        showToast('Warning: Image file too large for browser storage. Use a compressed image or URL.');
+        return;
+      }
+      applyTheme(SITE_DATA.activeTheme);
+      renderBrandChrome();
+      if (notifyMsg) showToast(notifyMsg);
+    }
+
+    function getAdminCredentials() {
+      try {
+        const saved = localStorage.getItem(AUTH_CREDS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return { username: 'admin', password: 'Admin@123', isDefault: true };
+    }
+
+    function isAdminAuthenticated() {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('adminToast');
+      const text = document.getElementById('adminToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. LIVE THEME ENGINE & BRAND LOGO/FOOTER CHROME RENDERER
+    // =========================================================================
+    function applyTheme(themeId) {
+      const theme = COLOR_THEMES[themeId] || COLOR_THEMES['cream-orange'];
+      const root = document.documentElement;
+      Object.entries(theme.vars).forEach(([key, val]) => {
+        root.style.setProperty(key, val);
+      });
+    }
+
+    function getLogoSVG(strokeColor = '#F04F06') {
+      if (SITE_DATA.brandLogoUrl) {
+        return `<img src="${SITE_DATA.brandLogoUrl}" alt="Optix Digital Logo" class="w-full h-full object-contain rounded-lg" />`;
+      }
+      const uid = 'optix_' + Math.random().toString(36).slice(2, 7);
+      return `
+        <svg class="w-full h-full drop-shadow-[0_2px_6px_rgba(240,79,6,0.35)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${uid}_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD13B" />
+              <stop offset="48%" stop-color="${strokeColor}" />
+              <stop offset="100%" stop-color="#B82D00" />
+            </linearGradient>
+            <linearGradient id="${uid}_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3C3C3C" />
+              <stop offset="50%" stop-color="#141414" />
+              <stop offset="100%" stop-color="#050505" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle Outer Metallic Rim for Contrast on Both Light & Dark Backgrounds -->
+          <g stroke="#FDEFE6" stroke-opacity="0.22" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 44 H68 L55 63" />
+            <path d="M77 44 H89 L71 70" />
+            <path d="M31 68 L16 44" />
+            <path d="M62 44 L83 14 L106 55 L95 55" />
+            <path d="M104 76 H52 L65 57" />
+            <path d="M43 76 H31 L49 50" />
+            <path d="M89 52 L104 76" />
+            <path d="M58 76 L37 106 L14 65 L25 65" />
+          </g>
+          <!-- Obsidian Black Interlocking Bars -->
+          <g stroke="url(#${uid}_dark)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M34 44 H68 L55 63" />
+            <path d="M77 44 H89 L71 70" />
+            <path d="M86 76 H52 L65 57" />
+            <path d="M43 76 H31 L49 50" />
+          </g>
+          <!-- Glossy Orange-to-Golden Gradient Outer Triangles & Chevrons -->
+          <g stroke="url(#${uid}_gold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M31 68 L16 44 H36" />
+            <path d="M62 44 L83 14 L106 55 L95 55" />
+            <path d="M75 44 H82" />
+            <path d="M89 52 L104 76 H84" />
+            <path d="M58 76 L37 106 L14 65 L25 65" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderBrandChrome() {
+      const c = SITE_DATA.contact;
+      const headerLogo = document.getElementById('headerLogoBox');
+      if (headerLogo) headerLogo.innerHTML = getLogoSVG();
+
+      const mobileFooter = document.getElementById('mobileSocialFooter');
+      if (mobileFooter) {
+        mobileFooter.innerHTML = `
+          <p class="font-mono text-xs text-white/60 uppercase">New Business Inquiries</p>
+          <p class="font-sans text-base font-medium text-[#FDEFE6] mt-1">${c.email}</p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-3">
+            <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-mono text-[#FDEFE6] hover:text-acid">${c.xHandle}</a>
+            <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-mono text-[#FDEFE6] hover:text-acid">${c.instagramHandle}</a>
+            <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-mono text-[#FDEFE6] hover:text-acid">${c.facebookHandle}</a>
+          </div>
+        `;
+      }
+
+      const footer = document.getElementById('globalFooter');
+      if (footer) {
+        footer.innerHTML = `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-br from-[#181818] via-[#1C120D] to-[#111111] border border-acid/30 p-8 sm:p-12 lg:p-16 mb-16 relative overflow-hidden">
+              <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-acid/20 blur-3xl pointer-events-none"></div>
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div class="max-w-2xl">
+                  <span class="inline-block font-mono text-xs uppercase tracking-widest text-acid mb-4 px-3 py-1 rounded-full bg-acid/15 border border-acid/30">
+                    // READY TO SCALE?
+                  </span>
+                  <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-[#FDEFE6]">
+                    LET’S ENGINEER YOUR NEXT <span class="metallic-text">UNFAIR ADVANTAGE.</span>
+                  </h2>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                  <a href="#/contact" data-route="/contact" data-cursor="link" class="inline-flex items-center gap-3 px-8 py-4 rounded-full brand-cta-btn font-display font-bold text-sm uppercase tracking-wider transition-all">
+                    <span>Initiate Discovery</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </a>
+                  <a href="#/services" data-route="/services" data-cursor="link" class="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-white/20 text-[#FDEFE6] font-display font-bold text-sm uppercase tracking-wider hover:border-acid hover:text-acid transition-all">
+                    <span>Explore Services</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+              <div class="lg:col-span-5 space-y-5">
+                <a href="#/" data-route="/" class="inline-flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-[#1A1A1A] border border-acid/45 flex items-center justify-center p-1.5">
+                    ${getLogoSVG()}
+                  </div>
+                  <span class="font-display font-extrabold text-xl tracking-tight text-[#FDEFE6]">OPTIX<span class="text-acid">.</span>DIGITAL</span>
+                </a>
+                <p class="text-[#FDEFE6]/70 text-sm leading-relaxed max-w-sm">
+                  A full-service digital marketing, brand architecture, and performance growth agency engineering high-converting digital experiences and viral brand ecosystems.
+                </p>
+                <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.07] border border-white/10 text-xs font-mono text-[#FDEFE6] hover:border-acid hover:text-acid transition-all">
+                    <span>X: ${c.xHandle}</span>
+                  </a>
+                  <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.07] border border-white/10 text-xs font-mono text-[#FDEFE6] hover:border-acid hover:text-acid transition-all">
+                    <span>IG: ${c.instagramHandle}</span>
+                  </a>
+                  <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.07] border border-white/10 text-xs font-mono text-[#FDEFE6] hover:border-acid hover:text-acid transition-all">
+                    <span>FB: ${c.facebookHandle}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-3 space-y-3">
+                <p class="font-mono text-xs text-acid uppercase tracking-widest">AGENCY PAGES</p>
+                <ul class="space-y-2.5 text-sm text-[#FDEFE6]/75">
+                  <li><a href="#/" data-route="/" class="hover:text-acid transition-colors">Home</a></li>
+                  <li><a href="#/about" data-route="/about" class="hover:text-acid transition-colors">About Optix Digital</a></li>
+                  <li><a href="#/services" data-route="/services" class="hover:text-acid transition-colors">Marketing Services</a></li>
+                  <li><a href="#/work" data-route="/work" class="hover:text-acid transition-colors">Portfolio & Case Studies</a></li>
+                  <li><a href="#/team" data-route="/team" class="hover:text-acid transition-colors">Team & Solo Portfolios</a></li>
+                </ul>
+              </div>
+
+              <div class="lg:col-span-4 space-y-3">
+                <p class="font-mono text-xs text-acid uppercase tracking-widest">LEGAL & DIRECT CONTACT</p>
+                <ul class="space-y-2.5 text-sm text-[#FDEFE6]/75">
+                  <li><a href="#/contact" data-route="/contact" class="hover:text-acid transition-colors">Contact Us & Project Brief</a></li>
+                  <li><a href="#/privacy" data-route="/privacy" class="hover:text-acid transition-colors">Privacy Policy & Data Protection</a></li>
+                  <li class="pt-1 font-mono text-xs text-[#FDEFE6]">${c.email}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#FDEFE6]/60">
+              <p>© 2026 OPTIX DIGITAL AGENCY. ALL RIGHTS RESERVED.</p>
+              <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-acid transition-colors">X / TWITTER</a>
+                <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-acid transition-colors">INSTAGRAM</a>
+                <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-acid transition-colors">FACEBOOK</a>
+                <a href="#/privacy" data-route="/privacy" class="hover:text-acid transition-colors">PRIVACY POLICY</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 4. PUBLIC PAGE TEMPLATES (LIVE-CONNECTED TO SITE_DATA)
+    // =========================================================================
+    function renderHomePage() {
+      const h = SITE_DATA.pages.home;
+      const c = SITE_DATA.contact;
+      const featuredCases = SITE_DATA.projects.filter(p => p.featured).slice(0, 4);
+      const displayCases = featuredCases.length ? featuredCases : SITE_DATA.projects.slice(0, 4);
+      const featuredTeam = SITE_DATA.team.slice(0, 4);
+
+      return `
+        <!-- HERO SECTION WITH OPTICAL LENS FOCUS INTRO ANIMATION -->
+        <section id="homeHeroSection" class="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32">
+          <div class="absolute top-12 left-1/4 w-96 h-96 bg-acid/15 rounded-full blur-[140px] pointer-events-none"></div>
+          <div class="absolute bottom-10 right-10 w-80 h-80 bg-ember/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+          <!-- Optical Camera Lens Aperture Rings -->
+          <div class="pointer-events-none absolute right-[-6%] top-6 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] lg:w-[640px] lg:h-[640px] opacity-30 lens-reticle-intro">
+            <svg viewBox="0 0 400 400" class="w-full h-full animate-spin-slow" fill="none">
+              <circle cx="200" cy="200" r="190" stroke="var(--accent)" stroke-width="1" stroke-dasharray="6 8"/>
+              <circle cx="200" cy="200" r="152" stroke="var(--text-primary)" stroke-width="0.9" stroke-opacity="0.35"/>
+              <circle cx="200" cy="200" r="112" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="24 12"/>
+              <polygon points="200,56 324,272 76,272" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.5"/>
+              <polygon points="200,344 76,128 324,128" stroke="var(--text-primary)" stroke-width="0.9" stroke-opacity="0.35"/>
+            </svg>
+          </div>
+
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 reveal-up is-visible">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0E0E0E] text-[#FDEFE6] border border-acid/40 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-acid animate-ping"></span>
+                <span class="font-mono text-xs uppercase tracking-widest">${h.eyebrow}</span>
+              </div>
+              <div class="hidden md:flex items-center gap-6 font-mono text-xs text-muted">
+                <span>PRECISION BRANDING & GROWTH</span>
+                <span class="text-acid">•</span>
+                <span>CREAM • ORANGE • BLACK EDITION</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4 mb-10">
+              <div class="inline-flex items-center gap-4 px-4 py-2 rounded-2xl glass-card lens-title-focus lens-flare-sweep">
+                <div class="w-8 h-8 sm:w-10 sm:h-10">${getLogoSVG()}</div>
+                <span class="font-display font-extrabold text-xl sm:text-3xl tracking-widest uppercase metallic-text">OPTIX DIGITAL</span>
+                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-acid text-white font-bold">f/1.4 FOCUS</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] tracking-tighter leading-[0.93] uppercase text-offwhite">
+                <span class="block lens-title-focus">${h.heroLine1}</span>
+                <span class="block text-stroke hover:opacity-100 transition-opacity duration-500 lens-title-focus-delay-1">${h.heroLine2}</span>
+                <span class="block metallic-text flex items-center gap-4 sm:gap-6 lens-title-focus-delay-2">
+                  ${h.heroLine3}
+                  <span class="hidden sm:inline-flex items-center justify-center w-16 h-16 lg:w-20 lg:h-20 rounded-full border-2 border-acid text-acid animate-lens-pulse">
+                    <svg class="w-8 h-8 lg:w-10 lg:h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <circle cx="12" cy="12" r="4"/>
+                      <line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/>
+                      <line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/>
+                    </svg>
+                  </span>
+                </span>
+              </h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pt-4">
+              <div class="lg:col-span-6 space-y-6">
+                <p class="text-lg sm:text-xl text-offwhite/85 leading-relaxed font-normal">
+                  ${h.heroSubtitle}
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a href="#/services" data-route="/services" data-cursor="link" class="inline-flex items-center gap-3 px-7 py-4 rounded-full brand-cta-btn font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all">
+                    <span>Explore Our Services</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
+                    </svg>
+                  </a>
+                  <button type="button" onclick="scrollToExplore()" data-cursor="link" class="inline-flex items-center gap-3 px-6 py-4 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-display font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-acid hover:text-white transition-all">
+                    <span>Scroll Down</span>
+                    <span class="animate-bounce text-acid">↓</span>
+                  </button>
+                </div>
+
+                <!-- Hero Official Social Strip -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t adaptive-border">
+                  <span class="font-mono text-[11px] text-muted uppercase tracking-wider">FOLLOW OPTIX:</span>
+                  <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">
+                    <span>X: ${c.xHandle}</span>
+                  </a>
+                  <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">
+                    <span>IG: ${c.instagramHandle}</span>
+                  </a>
+                  <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" data-cursor="link" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-card font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">
+                    <span>FB: ${c.facebookHandle}</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Interactive Black-Contrast Showreel Card -->
+              <div class="lg:col-span-6">
+                <div onclick="openShowreelModal()" data-cursor="label" data-cursor-text="PLAY REEL" class="group cursor-pointer rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] p-6 sm:p-8 border border-acid/35 shadow-2xl relative overflow-hidden">
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-xs text-acid uppercase tracking-widest">// AGENCY SHOWREEL '26</span>
+                    <span class="px-3 py-1 rounded-full bg-acid/20 border border-acid/40 font-mono text-[11px] text-[#FDEFE6]">01:45 HD</span>
+                  </div>
+                  <div class="aspect-[16/9] rounded-2xl bg-gradient-to-br from-[#23130B] via-[#0E0E0E] to-[#1A130F] border border-white/10 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-full brand-cta-btn flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <p class="font-display font-extrabold text-xl sm:text-2xl text-[#FDEFE6]">COMPLETE DIGITAL MARKETING ECOSYSTEM</p>
+                    <p class="font-mono text-xs text-[#FDEFE6]/70 mt-1.5">Paid Ads • Social Media • SEO • Branding • Web Dev</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Animated Metrics Strip -->
+            <div id="homeMetricsSection" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-12 border-t adaptive-border">
+              ${h.stats.map((st, idx) => `
+                <div class="glass-card rounded-2xl p-6 reveal-up">
+                  <p class="font-mono text-xs text-muted uppercase tracking-wider mb-2">0${idx + 1} // ${st.label}</p>
+                  <p class="font-display font-extrabold text-3xl sm:text-5xl ${idx === 1 ? 'metallic-text' : 'text-offwhite'}">
+                    ${st.prefix || ''}<span class="counter" data-target="${st.value}" data-decimals="${String(st.value).includes('.') ? 1 : 0}">0</span>${st.suffix || ''}
+                  </p>
+                  <p class="text-xs text-acid font-mono mt-2">${st.sub}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- HIGH-CONTRAST BLACK & ORANGE MARQUEE TICKER -->
+        <section class="py-7 bg-[#0E0E0E] text-[#FDEFE6] border-y border-acid/30 overflow-hidden select-none">
+          <div class="flex whitespace-nowrap animate-marquee">
+            <div class="flex items-center gap-8 px-4 font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight">
+              <span>SOCIAL MEDIA MARKETING</span> <span class="text-acid">✦</span>
+              <span class="text-acid">META & GOOGLE ADS</span> <span class="text-[#FDEFE6]">✦</span>
+              <span>BRAND ARCHITECTURE</span> <span class="text-acid">✦</span>
+              <span class="text-acid">CREATIVE WEB & DEV</span> <span class="text-[#FDEFE6]">✦</span>
+              <span>SEO & LEAD GENERATION</span> <span class="text-acid">✦</span>
+              <span>SOCIAL MEDIA MARKETING</span> <span class="text-acid">✦</span>
+              <span class="text-acid">META & GOOGLE ADS</span> <span class="text-[#FDEFE6]">✦</span>
+              <span>BRAND ARCHITECTURE</span> <span class="text-acid">✦</span>
+              <span class="text-acid">CREATIVE WEB & DEV</span> <span class="text-[#FDEFE6]">✦</span>
+              <span>SEO & LEAD GENERATION</span> <span class="text-acid">✦</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SELECTED FEATURED WORK SHOWCASE (Connected to Admin Project Manager) -->
+        <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+            <div>
+              <span class="font-mono text-xs text-acid uppercase tracking-widest">// SELECTED ANTHOLOGY</span>
+              <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight mt-2 text-offwhite">FEATURED WORK</h2>
+            </div>
+            <a href="#/work" data-route="/work" data-cursor="link" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-offwhite hover:text-acid transition-colors border-b adaptive-border pb-2">
+              <span>View All ${SITE_DATA.projects.length} Portfolio Projects</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            ${displayCases.map((item, idx) => `
+              <article onclick="openCaseModal('${item.id}')" data-cursor="label" data-cursor-text="VIEW CASE" class="group cursor-pointer rounded-3xl glass-card overflow-hidden transition-all duration-500 reveal-up ${idx % 2 === 1 ? 'md:mt-12' : ''}">
+                <div class="img-zoom-wrap aspect-[16/11] relative bg-[#0E0E0E]">
+                  <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover opacity-90" onerror="this.style.display='none'">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/80 via-transparent to-transparent"></div>
+                  <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#0E0E0E]/90 text-[#FDEFE6] font-mono text-[11px]">${item.category}</span>
+                    <span class="px-3 py-1 rounded-full brand-cta-btn font-mono text-[11px] font-bold">${item.metric}</span>
+                  </div>
+                </div>
+                <div class="p-6 sm:p-8">
+                  <div class="flex items-center justify-between text-xs font-mono text-muted mb-2">
+                    <span>${item.client}</span>
+                    <span>${item.year}</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-offwhite group-hover:text-acid transition-colors">${item.title}</h3>
+                  <p class="text-sm text-muted mt-3 line-clamp-2">${item.summary}</p>
+                  <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t adaptive-border">
+                    ${(item.tags || []).map(tag => `<span class="text-xs font-mono text-offwhite bg-obsidian px-3 py-1 rounded-full border adaptive-border">${tag}</span>`).join('')}
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- CAPABILITIES PREVIEW (Connected to Admin Services Manager) -->
+        <section class="py-24 bg-[#0E0E0E] text-[#FDEFE6] border-y border-acid/25">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+              <div>
+                <span class="font-mono text-xs text-acid uppercase tracking-widest">// FULL-STACK GROWTH & DESIGN</span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight mt-2 text-[#FDEFE6]">CORE CAPABILITIES</h2>
+              </div>
+              <a href="#/services" data-route="/services" data-cursor="link" class="inline-flex items-center gap-2 px-6 py-3 rounded-full brand-cta-btn font-mono text-xs uppercase tracking-wider transition-all">
+                <span>Pricing & Scope Estimator</span>
+                <span>↗</span>
+              </a>
+            </div>
+
+            <div class="divide-y divide-white/10 border-y border-white/10">
+              ${SITE_DATA.services.map(srv => `
+                <a href="#/services" data-route="/services" data-cursor="link" class="group py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:px-4 transition-all duration-300">
+                  <div class="flex items-baseline gap-5">
+                    <span class="font-mono text-sm text-acid">${srv.num}</span>
+                    <h3 class="font-display font-bold text-2xl sm:text-4xl text-[#FDEFE6] group-hover:text-acid transition-colors">${srv.title}</h3>
+                  </div>
+                  <div class="flex items-center justify-between lg:justify-end gap-6">
+                    <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/10 text-acid">FROM $${Number(srv.basePrice).toLocaleString()}</span>
+                    <span class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-acid group-hover:text-white group-hover:border-acid transition-all shrink-0">
+                      ↗
+                    </span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- TEAM & INDIVIDUAL PORTFOLIOS TEASER -->
+        <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+            <div>
+              <span class="font-mono text-xs text-acid uppercase tracking-widest">// THE MINDS BEHIND OPTIX</span>
+              <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight mt-2 text-offwhite">MEET THE SPECIALISTS</h2>
+              <p class="text-muted text-base max-w-xl mt-3">Every Optix strategist, director, and creative technologist maintains a dedicated solo portfolio. Click any specialist to inspect their individual body of work.</p>
+            </div>
+            <a href="#/team" data-route="/team" data-cursor="link" class="inline-flex items-center gap-3 px-7 py-4 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider transition-all shrink-0">
+              <span>View All ${SITE_DATA.team.length} Team Portfolios</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${featuredTeam.map(member => `
+              <a href="#/team/${member.id}" data-route="/team/${member.id}" data-cursor="label" data-cursor-text="VIEW PORTFOLIO" class="group rounded-3xl glass-card overflow-hidden transition-all duration-500 flex flex-col reveal-up">
+                <div class="img-zoom-wrap aspect-[4/5] relative bg-[#0E0E0E]">
+                  <img src="${member.avatar}" alt="${member.name}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.style.display='none'">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-[#0E0E0E]/20 to-transparent"></div>
+                  <div class="absolute top-4 right-4">
+                    <span class="px-3 py-1 rounded-full bg-[#0E0E0E]/85 font-mono text-[10px] text-acid uppercase">${member.experience}</span>
+                  </div>
+                  <div class="absolute bottom-4 left-4 right-4">
+                    <p class="font-mono text-[11px] text-acid uppercase tracking-wider">${member.department}</p>
+                    <h3 class="font-display font-extrabold text-2xl text-[#FDEFE6] mt-0.5">${member.name}</h3>
+                    <p class="text-xs text-[#FDEFE6]/80 mt-0.5">${member.role}</p>
+                  </div>
+                </div>
+                <div class="p-4 bg-[#0E0E0E] text-[#FDEFE6] flex items-center justify-between font-mono text-xs group-hover:bg-acid group-hover:text-white transition-colors">
+                  <span>OPEN SOLO PORTFOLIO</span>
+                  <span>→</span>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutPage() {
+      const ab = SITE_DATA.pages.about;
+      const c = SITE_DATA.contact;
+      const steps = [
+        { num: '01', title: 'Discovery & Forensic Audit', desc: 'We dissect your unit economics, customer psychology, competitor blindspots, and technical bottlenecks before writing a single brief.' },
+        { num: '02', title: 'Brand & Funnel Architecture', desc: 'We craft an unmistakable visual and verbal identity paired with conversion-engineered digital touchpoints.' },
+        { num: '03', title: 'High-Velocity Creative & Dev', desc: 'Our multidisciplinary pods ship custom web experiences, 3D assets, and weekly ad creative sprints in parallel.' },
+        { num: '04', title: 'Algorithmic Scale & Optimize', desc: 'Continuous multivariate testing, server-side attribution, and ruthless creative iteration compound your ROAS month over month.' }
+      ];
+
+      return `
+        <section class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl space-y-6 reveal-up is-visible">
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// 02. ABOUT OPTIX DIGITAL</span>
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tighter leading-[0.94] uppercase text-offwhite">
+              ${ab.headline}
+            </h1>
+            <p class="text-lg sm:text-xl text-offwhite/85 leading-relaxed pt-4">
+              ${ab.intro}
+            </p>
+          </div>
+
+          <!-- Editorial Image + Philosophy Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-16 items-center">
+            <div class="lg:col-span-7 rounded-3xl overflow-hidden border adaptive-border aspect-[16/10] bg-[#0E0E0E] relative reveal-up">
+              <img src="${ab.heroImage}" alt="Optix Studio Culture" class="w-full h-full object-cover opacity-85" onerror="this.style.display='none'">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between font-mono text-xs">
+                <span class="px-4 py-2 rounded-full bg-[#0E0E0E] text-acid border border-acid/40">DUBAI • LONDON • LAHORE</span>
+                <span class="text-[#FDEFE6]">EST. 2021</span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-6 reveal-up">
+              <div class="glass-card rounded-3xl p-8 space-y-4">
+                <span class="font-mono text-xs text-acid uppercase">// OUR THESIS</span>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-offwhite">${ab.thesisTitle}</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  ${ab.thesisBody}
+                </p>
+              </div>
+              <div class="glass-card rounded-2xl p-6 space-y-3">
+                <p class="font-mono text-xs text-acid uppercase tracking-widest">// OFFICIAL SOCIAL CHANNELS</p>
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-obsidian border adaptive-border font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">X (${c.xHandle})</a>
+                  <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-obsidian border adaptive-border font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">IG (${c.instagramHandle})</a>
+                  <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-obsidian border adaptive-border font-mono text-xs text-offwhite hover:border-acid hover:text-acid transition-colors">FB (${c.facebookHandle})</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Awards & Achievements Section (Live-Connected to Admin Awards Manager) -->
+          <div class="mt-24 rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] p-8 sm:p-12 border border-acid/30">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span class="font-mono text-xs text-acid uppercase tracking-widest">// GLOBAL RECOGNITION</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight mt-2">AWARDS & ACHIEVEMENTS</h2>
+              </div>
+              <span class="font-mono text-xs text-acid">${SITE_DATA.awards.length} VERIFIED HONORS</span>
+            </div>
+            <div class="divide-y divide-white/10">
+              ${SITE_DATA.awards.map(aw => `
+                <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-mono text-xs text-acid font-bold">${aw.year}</span>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-[#FDEFE6]">${aw.title}</h3>
+                  </div>
+                  <div class="flex items-center gap-4 font-mono text-xs text-[#FDEFE6]/70">
+                    <span>${aw.org}</span>
+                    <span class="text-acid">•</span>
+                    <span>${aw.project}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 4-Step Optix Protocol -->
+          <div class="mt-24">
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// METHODOLOGY</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight mt-2 mb-12 text-offwhite">THE OPTIX PROTOCOL</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${steps.map(st => `
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal-up">
+                  <div>
+                    <span class="inline-block font-mono text-xs px-3 py-1 rounded-full bg-acid text-white font-bold mb-5">PHASE ${st.num}</span>
+                    <h3 class="font-display font-bold text-xl text-offwhite mb-3">${st.title}</h3>
+                    <p class="text-sm text-muted leading-relaxed">${st.desc}</p>
+                  </div>
+                  <div class="pt-6 mt-6 border-t adaptive-border font-mono text-[11px] text-muted">OPTIX STANDARD // 2026</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderServicesPage() {
+      const sp = SITE_DATA.pages.services;
+      return `
+        <section class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl space-y-5 reveal-up is-visible">
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// 03. CAPABILITIES & SCOPING</span>
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tighter leading-[0.94] uppercase text-offwhite">
+              ${sp.headline}
+            </h1>
+            <p class="text-lg text-offwhite/85 max-w-2xl pt-2">
+              ${sp.intro}
+            </p>
+          </div>
+
+          <!-- Interactive Scope & Investment Estimator -->
+          <div class="mt-14 rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] p-6 sm:p-10 border border-acid/40 shadow-2xl reveal-up">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div class="space-y-4 lg:max-w-2xl">
+                <span class="font-mono text-xs text-acid uppercase tracking-widest">// INTERACTIVE SPRINT ESTIMATOR</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#FDEFE6]">Select Practice Modules to Estimate Scope</h2>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                  ${SITE_DATA.services.map((srv, idx) => {
+                    const active = idx === 0 || (SITE_DATA.services.length > 2 && idx === 2);
+                    return `
+                      <button type="button" data-est-idx="${idx}" onclick="toggleEstimatorService(${idx})" class="px-4 py-2.5 rounded-full border font-mono text-xs transition-all ${active ? 'bg-acid text-white border-acid font-bold' : 'bg-[#1A1A1A] text-[#FDEFE6] border-white/15 hover:border-acid'}">
+                        ${srv.num}. ${srv.title.split('&')[0].trim()} ($${Number(srv.basePrice).toLocaleString()})
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="p-6 rounded-2xl bg-[#171717] border border-white/15 lg:min-w-[310px] space-y-3">
+                <div class="flex items-center justify-between font-mono text-xs text-[#FDEFE6]/65">
+                  <span>SELECTED PODS</span>
+                  <span id="estCount" class="text-acid">2 Modules</span>
+                </div>
+                <div>
+                  <p class="font-mono text-[11px] text-[#FDEFE6]/65 uppercase">ESTIMATED INVESTMENT</p>
+                  <p id="estPrice" class="font-display font-extrabold text-3xl text-[#FDEFE6] mt-0.5">$28,000 – $34,160</p>
+                </div>
+                <div class="pt-2 border-t border-white/10">
+                  <p class="font-mono text-[11px] text-[#FDEFE6]/65 uppercase">DELIVERY VELOCITY</p>
+                  <p id="estTimeline" class="font-mono text-xs text-acid mt-0.5">8 – 12 Weeks (Parallel Pods)</p>
+                </div>
+                <a href="#/contact" data-route="/contact" class="mt-2 w-full inline-flex items-center justify-center px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider transition-all">
+                  Lock This Scope →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Accordion List -->
+          <div class="mt-14 space-y-4">
+            ${SITE_DATA.services.map((srv, idx) => `
+              <div class="rounded-3xl glass-card overflow-hidden reveal-up">
+                <button type="button" onclick="toggleServiceAccordion(${idx})" class="w-full p-6 sm:p-8 flex items-center justify-between gap-4 text-left hover:bg-surfaceLight/50 transition-colors">
+                  <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                    <span class="font-mono text-sm text-acid font-bold">${srv.num}</span>
+                    <div>
+                      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-offwhite">${srv.title}</h3>
+                      <p class="text-sm text-muted mt-1">${srv.tagline}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 shrink-0">
+                    <span class="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-acid/15 text-acid font-mono text-xs font-bold">FROM $${Number(srv.basePrice).toLocaleString()}</span>
+                    <span id="srvIcon-${idx}" class="w-11 h-11 rounded-full bg-[#0E0E0E] text-[#FDEFE6] flex items-center justify-center font-mono text-xl transition-transform duration-300 ${idx === 0 ? 'rotate-45' : ''}">+</span>
+                  </div>
+                </button>
+                <div id="srvBody-${idx}" class="${idx === 0 ? '' : 'hidden'} px-6 sm:px-8 pb-8 pt-2 border-t adaptive-border">
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
+                    <div class="lg:col-span-6 space-y-4">
+                      <p class="text-base text-offwhite/85 leading-relaxed">${srv.description}</p>
+                      <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
+                        <span class="px-3.5 py-1.5 rounded-full bg-[#0E0E0E] text-acid">TIMELINE: ${srv.timeline}</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-acid text-white font-bold">STARTING AT $${Number(srv.basePrice).toLocaleString()}</span>
+                      </div>
+                    </div>
+                    <div class="lg:col-span-6">
+                      <p class="font-mono text-xs text-acid uppercase mb-3">// KEY DELIVERABLES</p>
+                      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${(srv.deliverables || []).map(d => `<li class="text-sm text-offwhite/85 flex items-center gap-2"><span class="text-acid">✦</span><span>${d}</span></li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderWorkPage() {
+      const categories = ['All', ...new Set(SITE_DATA.projects.map(p => p.category))];
+      return `
+        <section class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal-up is-visible">
+            <div class="space-y-4">
+              <span class="font-mono text-xs text-acid uppercase tracking-widest">// 04. VERIFIED CASE STUDIES</span>
+              <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tighter leading-[0.94] uppercase text-offwhite">
+                SELECTED <span class="metallic-text">PORTFOLIO.</span>
+              </h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${categories.map((cat, idx) => `
+                <button type="button" onclick="filterWorkGrid('${cat}', this)" class="work-filter-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all ${idx === 0 ? 'brand-cta-btn font-bold' : 'glass-card text-offwhite hover:border-acid'}">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            ${SITE_DATA.projects.map(item => `
+              <article data-category="${item.category}" onclick="openCaseModal('${item.id}')" data-cursor="label" data-cursor-text="OPEN STUDY" class="work-card group cursor-pointer rounded-3xl glass-card overflow-hidden transition-all duration-500 reveal-up">
+                <div class="img-zoom-wrap aspect-[16/10] relative bg-[#0E0E0E]">
+                  <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover opacity-90" onerror="this.style.display='none'">
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/80 via-transparent to-transparent"></div>
+                  <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#0E0E0E]/90 text-[#FDEFE6] font-mono text-[11px]">${item.category}</span>
+                    <span class="px-3 py-1 rounded-full brand-cta-btn font-mono text-[11px] font-bold">${item.metric}</span>
+                  </div>
+                </div>
+                <div class="p-6 sm:p-8">
+                  <div class="flex items-center justify-between font-mono text-xs text-muted mb-2">
+                    <span>${item.client}</span>
+                    <span>${item.secondaryMetric || item.year}</span>
+                  </div>
+                  <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-offwhite group-hover:text-acid transition-colors">${item.title}</h2>
+                  <p class="text-sm text-muted mt-3">${item.summary}</p>
+                  <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t adaptive-border">
+                    ${(item.tags || []).map(t => `<span class="text-xs font-mono text-offwhite bg-obsidian px-3 py-1 rounded-full border adaptive-border">${t}</span>`).join('')}
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTeamPage() {
+      return `
+        <section class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl space-y-5 mb-16 reveal-up is-visible">
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// 05. COLLECTIVE & INDIVIDUAL PORTFOLIOS</span>
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tighter leading-[0.94] uppercase text-offwhite">
+              THE <span class="metallic-text">ARCHITECTS</span> OF OPTIX.
+            </h1>
+            <p class="text-lg text-offwhite/85 max-w-2xl pt-2">
+              We operate as senior multidisciplinary pods—zero junior hand-offs. Select any specialist below to open their dedicated solo portfolio, career metrics, and lead case studies.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            ${SITE_DATA.team.map(member => `
+              <a href="#/team/${member.id}" data-route="/team/${member.id}" data-cursor="label" data-cursor-text="SOLO PORTFOLIO" class="group rounded-3xl glass-card overflow-hidden transition-all duration-500 flex flex-col justify-between reveal-up">
+                <div>
+                  <div class="img-zoom-wrap aspect-[4/4] relative bg-[#0E0E0E]">
+                    <img src="${member.avatar}" alt="${member.name}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" onerror="this.style.display='none'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-[#0E0E0E]/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                      <span class="px-3 py-1 rounded-full bg-[#0E0E0E]/85 font-mono text-[10px] text-[#FDEFE6] uppercase">${member.location}</span>
+                      <span class="px-3 py-1 rounded-full brand-cta-btn font-mono text-[10px] font-bold uppercase">${member.experience}</span>
+                    </div>
+                    <div class="absolute bottom-4 left-5 right-5">
+                      <p class="font-mono text-xs text-acid uppercase tracking-wider">${member.department}</p>
+                      <h2 class="font-display font-extrabold text-3xl text-[#FDEFE6] mt-1">${member.name}</h2>
+                      <p class="text-sm text-[#FDEFE6]/85">${member.role}</p>
+                    </div>
+                  </div>
+                  <div class="p-6 space-y-4">
+                    <p class="text-sm text-muted line-clamp-2">${member.bio}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(member.specialties || []).slice(0, 3).map(sp => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-obsidian border adaptive-border text-offwhite">${sp}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+                <div class="px-6 py-4 bg-[#0E0E0E] text-acid flex items-center justify-between font-mono text-xs group-hover:bg-acid group-hover:text-white transition-colors">
+                  <span class="font-bold">EXPLORE ${member.name.split(' ')[0].toUpperCase()}'S PORTFOLIO</span>
+                  <span>→</span>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderIndividualPortfolioPage(memberId) {
+      const memberIndex = SITE_DATA.team.findIndex(m => m.id === memberId);
+      const member = memberIndex >= 0 ? SITE_DATA.team[memberIndex] : SITE_DATA.team[0];
+      const nextMember = SITE_DATA.team[(memberIndex + 1) % SITE_DATA.team.length];
+
+      return `
+        <section class="pt-10 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-10 reveal-up is-visible">
+            <a href="#/team" data-route="/team" data-cursor="link" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs hover:bg-acid hover:text-white transition-colors">
+              <span>← Back to Collective</span>
+            </a>
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">SOLO DOSSIER // ${member.department}</span>
+          </div>
+
+          <div class="rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/35 p-6 sm:p-10 lg:p-12 mb-14 reveal-up is-visible">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div class="lg:col-span-4">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-[#171717] shadow-2xl">
+                  <img src="${member.avatar}" alt="${member.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                </div>
+              </div>
+              <div class="lg:col-span-8 space-y-6">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="px-3.5 py-1 rounded-full brand-cta-btn font-mono text-xs font-bold uppercase">${member.experience} Experience</span>
+                  <span class="px-3.5 py-1 rounded-full bg-white/10 font-mono text-xs text-[#FDEFE6]">${member.location}</span>
+                </div>
+                <div>
+                  <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight uppercase text-[#FDEFE6]">${member.name}</h1>
+                  <p class="font-mono text-sm sm:text-base text-acid mt-2">${member.role}</p>
+                </div>
+                <blockquote class="text-lg sm:text-2xl font-display font-bold text-[#FDEFE6]/95 border-l-2 border-acid pl-5 italic">
+                  “${member.quote}”
+                </blockquote>
+                <p class="text-base text-[#FDEFE6]/80 leading-relaxed">${member.bio}</p>
+
+                <div class="grid grid-cols-3 gap-4 pt-2">
+                  ${(member.metrics || []).map(m => `
+                    <div class="p-4 rounded-2xl bg-[#181818] border border-white/10">
+                      <p class="font-display font-extrabold text-2xl sm:text-3xl text-acid">${m.value}</p>
+                      <p class="font-mono text-[11px] text-[#FDEFE6]/65 uppercase mt-1">${m.label}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs text-acid uppercase tracking-widest">// SELECTED SOLO & LEAD WORKS</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl mt-1 text-offwhite">${member.name.split(' ')[0].toUpperCase()}'S PORTFOLIO</h2>
+              </div>
+              <a href="#/contact" data-route="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider transition-all">
+                <span>Work With ${member.name.split(' ')[0]} →</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+              ${(member.portfolioProjects || []).map((proj, pIdx) => `
+                <article onclick="openMemberProjectModal('${member.id}', ${pIdx})" data-cursor="label" data-cursor-text="INSPECT" class="group cursor-pointer rounded-3xl glass-card overflow-hidden transition-all duration-500 flex flex-col justify-between reveal-up">
+                  <div>
+                    <div class="img-zoom-wrap aspect-[16/11] relative bg-[#0E0E0E]">
+                      <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover opacity-90" onerror="this.style.display='none'">
+                      <div class="absolute top-3 left-3">
+                        <span class="px-3 py-1 rounded-full brand-cta-btn font-mono text-[10px] font-bold">${proj.impact}</span>
+                      </div>
+                    </div>
+                    <div class="p-6">
+                      <div class="flex items-center justify-between font-mono text-[11px] text-muted mb-1.5">
+                        <span>${proj.role}</span>
+                        <span>${proj.year}</span>
+                      </div>
+                      <h3 class="font-display font-bold text-xl text-offwhite group-hover:text-acid transition-colors">${proj.title}</h3>
+                      <p class="text-xs text-muted mt-2.5 leading-relaxed">${proj.description}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 py-3.5 border-t adaptive-border font-mono text-[11px] text-acid flex items-center justify-between">
+                    <span>VIEW CASE BREAKDOWN</span>
+                    <span>↗</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mt-20 pt-10 border-t adaptive-border flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+              <p class="font-mono text-xs text-muted uppercase">NEXT SPECIALIST PORTFOLIO</p>
+              <p class="font-display font-extrabold text-2xl sm:text-3xl mt-1 text-offwhite">${nextMember.name} — <span class="text-acid">${nextMember.role}</span></p>
+            </div>
+            <a href="#/team/${nextMember.id}" data-route="/team/${nextMember.id}" data-cursor="link" class="px-7 py-4 rounded-full bg-[#0E0E0E] text-[#FDEFE6] hover:bg-acid hover:text-white font-display font-bold text-xs uppercase tracking-wider transition-all">
+              Next Portfolio →
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacyPage() {
+      const pr = SITE_DATA.pages.privacy;
+      return `
+        <section class="pt-12 pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="space-y-5 mb-12 reveal-up is-visible">
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// LEGAL & DATA GOVERNANCE</span>
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tighter uppercase text-offwhite">
+              PRIVACY <span class="metallic-text">POLICY.</span>
+            </h1>
+            <p class="font-mono text-xs text-muted">LAST UPDATED: ${pr.lastUpdated}</p>
+          </div>
+
+          <div class="space-y-6">
+            ${pr.sections.map(sec => `
+              <div class="glass-card rounded-3xl p-7 sm:p-9 space-y-3 reveal-up is-visible">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-offwhite">${sec.title}</h2>
+                <p class="text-sm text-offwhite/85 leading-relaxed">${sec.body}</p>
+              </div>
+            `).join('')}
+
+            <div class="glass-card rounded-3xl p-7 sm:p-9 space-y-3 reveal-up">
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-offwhite">Data Compliance Contact</h2>
+              <p class="text-sm text-offwhite/85 leading-relaxed">
+                To request access to, correction of, or deletion of your personal records, contact our Data Compliance Officer at <span class="text-acid font-mono font-bold">${SITE_DATA.contact.privacyEmail}</span> or reach out via our <a href="#/contact" data-route="/contact" class="text-acid underline">Contact Us</a> page.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactPage() {
+      const cp = SITE_DATA.pages.contact;
+      const c = SITE_DATA.contact;
+      return `
+        <section class="pt-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 space-y-6 reveal-up is-visible">
+              <span class="font-mono text-xs text-acid uppercase tracking-widest">// 07. INITIATE DISCOVERY</span>
+              <h1 class="font-display font-extrabold text-5xl sm:text-6xl tracking-tighter leading-[0.95] uppercase text-offwhite">
+                ${cp.headline}
+              </h1>
+              <p class="text-base text-offwhite/85 leading-relaxed">
+                ${cp.intro}
+              </p>
+
+              <div class="glass-card rounded-2xl p-6 space-y-3">
+                <p class="font-mono text-xs text-acid uppercase">STUDIO LOCATIONS & DIRECT EMAIL</p>
+                <div class="text-sm space-y-2 text-offwhite/85">
+                  ${c.locations.map(loc => `<p><strong class="text-offwhite">${loc.city}:</strong> ${loc.address}</p>`).join('')}
+                  <p class="pt-2 font-mono text-xs text-acid font-bold">${c.email}</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#0E0E0E] text-[#FDEFE6] p-6 space-y-3 border border-acid/30">
+                <p class="font-mono text-xs text-acid uppercase">CONNECT ON SOCIAL & WHATSAPP</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <a href="${c.xUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 hover:border-acid hover:text-acid transition-all">
+                    <span class="font-mono text-xs">X: ${c.xHandle}</span>
+                    <span class="font-mono text-xs">↗</span>
+                  </a>
+                  <a href="${c.instagramUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 hover:border-acid hover:text-acid transition-all">
+                    <span class="font-mono text-xs">IG: ${c.instagramHandle}</span>
+                    <span class="font-mono text-xs">↗</span>
+                  </a>
+                  <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/10 hover:border-acid hover:text-acid transition-all">
+                    <span class="font-mono text-xs">FB: ${c.facebookHandle}</span>
+                    <span class="font-mono text-xs">↗</span>
+                  </a>
+                  <button type="button" onclick="toggleWhatsAppWidget()" class="flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 transition-all">
+                    <span class="font-mono text-xs font-bold">WhatsApp Chat</span>
+                    <span class="font-mono text-xs">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="rounded-3xl glass-card p-6 sm:p-10 reveal-up">
+                <form id="optixContactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                  <div>
+                    <label class="block font-mono text-xs text-acid uppercase mb-3">01 // ESTIMATED INVESTMENT RANGE</label>
+                    <div class="flex flex-wrap gap-2.5">
+                      ${['$10K – $25K', '$25K – $50K', '$50K – $100K', '$100K+ Enterprise'].map((b, i) => `
+                        <button type="button" onclick="selectBudgetPill(this)" class="budget-pill px-4 py-2.5 rounded-full border font-mono text-xs transition-all ${i === 1 ? 'brand-cta-btn font-bold' : 'bg-obsidian text-offwhite adaptive-border hover:border-acid'}">
+                          ${b}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label class="block font-mono text-xs text-muted uppercase mb-2">Your Name *</label>
+                      <input type="text" required placeholder="Alex Mercer" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border adaptive-border text-offwhite focus:outline-none focus:border-acid text-sm">
+                    </div>
+                    <div>
+                      <label class="block font-mono text-xs text-muted uppercase mb-2">Work Email *</label>
+                      <input type="email" required placeholder="alex@company.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border adaptive-border text-offwhite focus:outline-none focus:border-acid text-sm">
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label class="block font-mono text-xs text-muted uppercase mb-2">Brand / Website</label>
+                      <input type="text" placeholder="https://yourbrand.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border adaptive-border text-offwhite focus:outline-none focus:border-acid text-sm">
+                    </div>
+                    <div>
+                      <label class="block font-mono text-xs text-muted uppercase mb-2">Preferred Lead Specialist</label>
+                      <select class="w-full px-4 py-3.5 rounded-xl bg-obsidian border adaptive-border text-offwhite focus:outline-none focus:border-acid text-sm">
+                        <option value="any">Assign Best Pod Automatically</option>
+                        ${SITE_DATA.team.map(m => `<option value="${m.id}">${m.name} (${m.department})</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block font-mono text-xs text-muted uppercase mb-2">Project Brief & Objectives *</label>
+                    <textarea rows="4" required placeholder="Share your timeline, KPIs, and what success looks like..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border adaptive-border text-offwhite focus:outline-none focus:border-acid text-sm"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full py-4 rounded-full brand-cta-btn font-display font-extrabold text-sm uppercase tracking-wider transition-all">
+                    Transmit Project Brief →
+                  </button>
+                </form>
+
+                <div id="contactSuccessBox" class="hidden text-center py-12 space-y-5">
+                  <div class="w-16 h-16 rounded-full brand-cta-btn text-white flex items-center justify-center mx-auto font-display font-extrabold text-2xl">✓</div>
+                  <h3 class="font-display font-extrabold text-3xl text-offwhite">BRIEF TRANSMITTED</h3>
+                  <p class="text-sm text-muted max-w-md mx-auto">Our founding partners have received your dossier and will respond within 24 hours with a tailored roadmap.</p>
+                  <button type="button" onclick="resetContactForm()" class="px-6 py-3 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs uppercase hover:bg-acid hover:text-white">Submit Another Brief</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 5. PASSWORD-PROTECTED ADMIN CONTROL PANEL (#/admin)
+    // =========================================================================
+    let activeAdminTab = 'themes';
+
+    function renderAdminPage() {
+      if (!isAdminAuthenticated()) {
+        const creds = getAdminCredentials();
+        return `
+          <section class="pt-14 pb-24 max-w-lg mx-auto px-4 sm:px-6">
+            <div class="rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/45 p-8 sm:p-10 shadow-2xl space-y-6">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1C1C1C] border border-acid/50 p-2">
+                  ${getLogoSVG()}
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] text-acid uppercase tracking-widest">// SECURE ACCESS</span>
+                  <h1 class="font-display font-extrabold text-2xl text-[#FDEFE6]">OPTIX ADMIN PORTAL</h1>
+                </div>
+              </div>
+
+              ${creds.isDefault ? `
+                <div class="p-4 rounded-2xl bg-acid/15 border border-acid/40 text-xs space-y-1">
+                  <p class="font-mono font-bold text-acid uppercase">Testing Credentials Ready:</p>
+                  <p class="font-mono text-[#FDEFE6]">Username: <strong class="text-white">admin</strong> &nbsp;|&nbsp; Password: <strong class="text-white">Admin@123</strong></p>
+                  <p class="text-[11px] text-[#FDEFE6]/75 pt-1">Reminder: Change your password inside the Security tab before publishing live.</p>
+                </div>
+              ` : ''}
+
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block font-mono text-xs text-[#FDEFE6]/70 uppercase mb-1.5">Admin Username</label>
+                  <input id="adminLoginUser" type="text" required value="${creds.isDefault ? 'admin' : ''}" placeholder="Enter username" class="w-full px-4 py-3.5 rounded-xl bg-[#1A1A1A] border border-white/15 text-[#FDEFE6] focus:outline-none focus:border-acid text-sm" />
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-[#FDEFE6]/70 uppercase mb-1.5">Admin Password</label>
+                  <input id="adminLoginPass" type="password" required value="${creds.isDefault ? 'Admin@123' : ''}" placeholder="Enter password" class="w-full px-4 py-3.5 rounded-xl bg-[#1A1A1A] border border-white/15 text-[#FDEFE6] focus:outline-none focus:border-acid text-sm" />
+                </div>
+                <p id="adminLoginError" class="hidden font-mono text-xs text-red-400">Invalid username or password. Please try again.</p>
+                <button type="submit" class="w-full py-4 rounded-full brand-cta-btn font-display font-extrabold text-sm uppercase tracking-wider transition-all">
+                  Unlock Control Dashboard →
+                </button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      const tabs = [
+        { id: 'themes', label: '1. Color Themes & Logo' },
+        { id: 'pages', label: '2. Edit All Page Text' },
+        { id: 'services', label: '3. Services & Pricing' },
+        { id: 'projects', label: '4. Portfolio & Featured' },
+        { id: 'team', label: '5. Team & Solo Work' },
+        { id: 'awards', label: '6. Awards & Honors' },
+        { id: 'contact', label: '7. Social, Email & WhatsApp' },
+        { id: 'security', label: '8. Admin Password' }
+      ];
+
+      return `
+        <section class="pt-8 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Top Admin Command Header -->
+          <div class="rounded-3xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/40 p-6 sm:p-8 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono text-xs text-acid uppercase tracking-widest">OPTIX LIVE CMS ENGINE // CONNECTED TO ALL PAGES</span>
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">WEBSITE CONTROL DASHBOARD</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#/" data-route="/" class="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 font-mono text-xs uppercase">View Live Site ↗</a>
+              <button type="button" onclick="handleAdminLogout()" class="px-4 py-3 rounded-full border border-red-500/40 text-red-400 hover:bg-red-500/10 font-mono text-xs uppercase">Logout</button>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${tabs.map(t => `
+              <button type="button" onclick="switchAdminTab('${t.id}')" class="px-4 py-2.5 rounded-full font-mono text-xs transition-all ${activeAdminTab === t.id ? 'brand-cta-btn font-bold' : 'glass-card text-offwhite hover:border-acid'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Active Tab Content -->
+          <div id="adminTabBody" class="glass-card rounded-3xl p-6 sm:p-10">
+            ${renderAdminTabContent(activeAdminTab)}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAdminTabContent(tab) {
+      if (tab === 'themes') {
+        return `
+          <div class="space-y-10">
+            <div>
+              <span class="font-mono text-xs text-acid uppercase tracking-widest">// INSTANT GLOBAL PALETTE SWITCHER</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Website Color Theme Presets</h2>
+              <p class="text-sm text-muted mt-1">Click any theme below to immediately transform every page, button, header, and footer across the live website.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+                ${Object.values(COLOR_THEMES).map(th => {
+                  const isSelected = SITE_DATA.activeTheme === th.id;
+                  return `
+                    <button type="button" onclick="selectSiteTheme('${th.id}')" class="text-left p-6 rounded-2xl border-2 transition-all ${isSelected ? 'border-acid bg-surfaceLight shadow-lg' : 'border-black/10 bg-obsidian hover:border-acid'}">
+                      <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-[10px] px-2.5 py-1 rounded-full ${isSelected ? 'bg-acid text-white font-bold' : 'bg-black/10 text-muted'}">${isSelected ? 'ACTIVE LIVE' : th.badge}</span>
+                        <div class="flex items-center gap-1.5">
+                          ${th.swatches.map(hex => `<span class="w-5 h-5 rounded-full border border-black/20" style="background:${hex}"></span>`).join('')}
+                        </div>
+                      </div>
+                      <h3 class="font-display font-bold text-lg text-offwhite">${th.name}</h3>
+                      <p class="font-mono text-[11px] text-muted mt-1">${th.swatches.join(' • ')}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Brand Logo Uploader -->
+            <div class="pt-8 border-t adaptive-border grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-3 flex flex-col items-center justify-center p-6 rounded-2xl bg-[#0E0E0E] border border-acid/30">
+                <div class="w-20 h-20">${getLogoSVG()}</div>
+                <span class="font-mono text-[10px] text-[#FDEFE6]/70 mt-3 uppercase">Current Live Logo</span>
+              </div>
+              <div class="md:col-span-9 space-y-4">
+                <h3 class="font-display font-bold text-xl">Upload or Change Brand Logo</h3>
+                <p class="text-sm text-muted">Upload a PNG/SVG logo file from your computer or paste an image URL to update the navbar, footer, and hero emblem everywhere.</p>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="cursor-pointer px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">
+                    <span>📁 Upload Logo Image</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, (dataUrl) => { SITE_DATA.brandLogoUrl = dataUrl; saveSiteData('Brand logo updated!'); switchAdminTab('themes'); })" />
+                  </label>
+                  ${SITE_DATA.brandLogoUrl ? `<button type="button" onclick="SITE_DATA.brandLogoUrl = ''; saveSiteData('Reverted to default geometric logo!'); switchAdminTab('themes');" class="px-4 py-3 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs uppercase">Reset to Geometric Emblem</button>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'pages') {
+        const p = SITE_DATA.pages;
+        return `
+          <form onsubmit="saveAllPageText(event)" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b adaptive-border pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Edit Copy & Images Across Every Page</h2>
+                <p class="text-sm text-muted">Update Home, About Us, Services, Contact Us, and Privacy Policy content in real time.</p>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Save All Page Changes</button>
+            </div>
+
+            <!-- HOME PAGE FIELDS -->
+            <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+              <h3 class="font-mono text-xs text-acid uppercase font-bold">// HOME PAGE CONTENT</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block font-mono text-[11px] text-muted uppercase mb-1">Hero Line 1</label>
+                  <input id="editHomeL1" type="text" value="${p.home.heroLine1}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[11px] text-muted uppercase mb-1">Hero Line 2</label>
+                  <input id="editHomeL2" type="text" value="${p.home.heroLine2}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[11px] text-muted uppercase mb-1">Hero Line 3 (Gradient)</label>
+                  <input id="editHomeL3" type="text" value="${p.home.heroLine3}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-muted uppercase mb-1">Home Hero Introduction Paragraph</label>
+                <textarea id="editHomeSub" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm">${p.home.heroSubtitle}</textarea>
+              </div>
+            </div>
+
+            <!-- ABOUT US FIELDS -->
+            <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+              <h3 class="font-mono text-xs text-acid uppercase font-bold">// ABOUT US PAGE CONTENT & IMAGE</h3>
+              <div>
+                <label class="block font-mono text-[11px] text-muted uppercase mb-1">About Page Headline</label>
+                <input id="editAboutHead" type="text" value="${p.about.headline}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-muted uppercase mb-1">About Agency Story</label>
+                <textarea id="editAboutIntro" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm">${p.about.intro}</textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                <div>
+                  <label class="block font-mono text-[11px] text-muted uppercase mb-1">About Banner Image URL</label>
+                  <input id="editAboutImg" type="text" value="${p.about.heroImage}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                </div>
+                <div>
+                  <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs">
+                    <span>📁 Upload New About Photo</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, (url) => { document.getElementById('editAboutImg').value = url; SITE_DATA.pages.about.heroImage = url; saveSiteData('About page photo updated!'); })" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- SERVICES & CONTACT HEADLINES -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-3">
+                <h3 class="font-mono text-xs text-acid uppercase font-bold">// SERVICES PAGE HEADER</h3>
+                <input id="editSrvHead" type="text" value="${p.services.headline}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                <textarea id="editSrvIntro" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm">${p.services.intro}</textarea>
+              </div>
+              <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-3">
+                <h3 class="font-mono text-xs text-acid uppercase font-bold">// CONTACT US PAGE HEADER</h3>
+                <input id="editContactHead" type="text" value="${p.contact.headline}" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                <textarea id="editContactIntro" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm">${p.contact.intro}</textarea>
+              </div>
+            </div>
+
+            <!-- PRIVACY POLICY -->
+            <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+              <h3 class="font-mono text-xs text-acid uppercase font-bold">// PRIVACY POLICY CLAUSES</h3>
+              ${p.privacy.sections.map((sec, idx) => `
+                <div class="space-y-1.5">
+                  <input id="editPrivTitle-${idx}" type="text" value="${sec.title}" class="w-full px-3.5 py-2 rounded-xl bg-surface border adaptive-border text-xs font-bold" />
+                  <textarea id="editPrivBody-${idx}" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-surface border adaptive-border text-xs">${sec.body}</textarea>
+                </div>
+              `).join('')}
+            </div>
+
+            <button type="submit" class="px-8 py-4 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Save & Publish All Page Copy →</button>
+          </form>
+        `;
+      }
+
+      if (tab === 'services') {
+        return `
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b adaptive-border pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Manage Services & Live Pricing</h2>
+                <p class="text-sm text-muted">Add new services, edit descriptions, update starting prices, or remove services anytime.</p>
+              </div>
+              <button type="button" onclick="addNewService()" class="px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">+ Add New Service</button>
+            </div>
+
+            <div class="space-y-4">
+              ${SITE_DATA.services.map((srv, idx) => `
+                <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs text-acid font-bold">SERVICE #${idx + 1}</span>
+                    <button type="button" onclick="deleteService(${idx})" class="text-xs font-mono text-red-600 hover:underline">Remove Service ✕</button>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-5">
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Service Title</label>
+                      <input type="text" value="${srv.title}" onchange="SITE_DATA.services[${idx}].title = this.value; saveSiteData('Service title updated!');" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm font-bold" />
+                    </div>
+                    <div class="md:col-span-3">
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Starting Price (USD $)</label>
+                      <input type="number" value="${srv.basePrice}" onchange="SITE_DATA.services[${idx}].basePrice = Number(this.value) || 0; saveSiteData('Service price updated!');" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm font-mono font-bold text-acid" />
+                    </div>
+                    <div class="md:col-span-4">
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Delivery Timeline</label>
+                      <input type="text" value="${srv.timeline}" onchange="SITE_DATA.services[${idx}].timeline = this.value; saveSiteData('Timeline updated!');" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-muted uppercase mb-1">Tagline & Description</label>
+                    <textarea rows="2" onchange="SITE_DATA.services[${idx}].description = this.value; saveSiteData('Service description updated!');" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border adaptive-border text-sm">${srv.description}</textarea>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'projects') {
+        return `
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b adaptive-border pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Portfolio & Home Featured Work Manager</h2>
+                <p class="text-sm text-muted">Upload new project thumbnails, toggle Home Page Featured status, or add/remove portfolio case studies.</p>
+              </div>
+              <button type="button" onclick="addNewProject()" class="px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">+ Add Portfolio Project</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${SITE_DATA.projects.map((proj, idx) => `
+                <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+                  <div class="flex items-center justify-between">
+                    <label class="inline-flex items-center gap-2 font-mono text-xs cursor-pointer">
+                      <input type="checkbox" ${proj.featured ? 'checked' : ''} onchange="SITE_DATA.projects[${idx}].featured = this.checked; saveSiteData('Featured status updated!');" class="accent-[#F04F06] w-4 h-4" />
+                      <span class="font-bold text-acid">Show on Home Featured Work</span>
+                    </label>
+                    <button type="button" onclick="deleteProject(${idx})" class="font-mono text-xs text-red-600 hover:underline">Delete ✕</button>
+                  </div>
+
+                  <div class="aspect-[16/9] rounded-xl overflow-hidden bg-[#0E0E0E] relative border adaptive-border">
+                    <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover" />
+                    <label class="absolute bottom-3 right-3 cursor-pointer px-3.5 py-2 rounded-full bg-[#0E0E0E]/90 text-[#FDEFE6] hover:bg-acid hover:text-white font-mono text-[11px] shadow-lg">
+                      <span>📷 Change Thumbnail</span>
+                      <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, (url) => { SITE_DATA.projects[${idx}].image = url; saveSiteData('Project thumbnail updated!'); switchAdminTab('projects'); })" />
+                    </label>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Project Title</label>
+                      <input type="text" value="${proj.title}" onchange="SITE_DATA.projects[${idx}].title = this.value; saveSiteData('Project updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs font-bold" />
+                    </div>
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Headline Result Metric</label>
+                      <input type="text" value="${proj.metric}" onchange="SITE_DATA.projects[${idx}].metric = this.value; saveSiteData('Metric updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs font-mono text-acid font-bold" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Category</label>
+                      <input type="text" value="${proj.category}" onchange="SITE_DATA.projects[${idx}].category = this.value; saveSiteData('Category updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" />
+                    </div>
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Client Name</label>
+                      <input type="text" value="${proj.client}" onchange="SITE_DATA.projects[${idx}].client = this.value; saveSiteData('Client updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-muted uppercase mb-1">Project Summary</label>
+                    <textarea rows="2" onchange="SITE_DATA.projects[${idx}].summary = this.value; saveSiteData('Summary updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs">${proj.summary}</textarea>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'team') {
+        return `
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b adaptive-border pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Team Profiles & Solo Portfolio Photos</h2>
+                <p class="text-sm text-muted">Upload or replace profile photos, update roles, bios, and quotes for every team member.</p>
+              </div>
+              <button type="button" onclick="addNewTeamMember()" class="px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">+ Add Team Member</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${SITE_DATA.team.map((m, idx) => `
+                <div class="p-6 rounded-2xl bg-obsidian border adaptive-border space-y-4">
+                  <div class="flex items-center gap-4">
+                    <div class="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#0E0E0E] shrink-0 border adaptive-border">
+                      <img src="${m.avatar}" alt="${m.name}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="space-y-2 flex-1">
+                      <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] text-acid uppercase">${m.department}</span>
+                        ${SITE_DATA.team.length > 1 ? `<button type="button" onclick="deleteTeamMember(${idx})" class="font-mono text-xs text-red-600 hover:underline">Remove ✕</button>` : ''}
+                      </div>
+                      <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0E0E0E] text-[#FDEFE6] hover:bg-acid hover:text-white font-mono text-[11px]">
+                        <span>📷 Upload Profile Photo</span>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, (url) => { SITE_DATA.team[${idx}].avatar = url; saveSiteData('Profile photo updated!'); switchAdminTab('team'); })" />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Full Name</label>
+                      <input type="text" value="${m.name}" onchange="SITE_DATA.team[${idx}].name = this.value; saveSiteData('Team member updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs font-bold" />
+                    </div>
+                    <div>
+                      <label class="block font-mono text-[10px] text-muted uppercase mb-1">Role / Title</label>
+                      <input type="text" value="${m.role}" onchange="SITE_DATA.team[${idx}].role = this.value; saveSiteData('Role updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[10px] text-muted uppercase mb-1">Biography</label>
+                    <textarea rows="2" onchange="SITE_DATA.team[${idx}].bio = this.value; saveSiteData('Bio updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs">${m.bio}</textarea>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'awards') {
+        return `
+          <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b adaptive-border pb-4">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Awards & Achievements Manager</h2>
+                <p class="text-sm text-muted">Add or remove agency awards displayed on the About Us page.</p>
+              </div>
+              <button type="button" onclick="addNewAward()" class="px-5 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">+ Add Award / Honor</button>
+            </div>
+
+            <div class="space-y-3">
+              ${SITE_DATA.awards.map((aw, idx) => `
+                <div class="p-4 rounded-2xl bg-obsidian border adaptive-border grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-2">
+                    <input type="text" value="${aw.year}" onchange="SITE_DATA.awards[${idx}].year = this.value; saveSiteData('Award updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs font-mono font-bold text-acid" placeholder="Year" />
+                  </div>
+                  <div class="sm:col-span-4">
+                    <input type="text" value="${aw.title}" onchange="SITE_DATA.awards[${idx}].title = this.value; saveSiteData('Award updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs font-bold" placeholder="Award Title" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <input type="text" value="${aw.org}" onchange="SITE_DATA.awards[${idx}].org = this.value; saveSiteData('Award updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="Organization" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <input type="text" value="${aw.project}" onchange="SITE_DATA.awards[${idx}].project = this.value; saveSiteData('Award updated!');" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="Project" />
+                  </div>
+                  <div class="sm:col-span-1 text-right">
+                    <button type="button" onclick="deleteAward(${idx})" class="text-xs font-mono text-red-600 hover:underline">✕</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tab === 'contact') {
+        const c = SITE_DATA.contact;
+        return `
+          <form onsubmit="saveContactAndSocials(event)" class="space-y-6">
+            <div class="border-b adaptive-border pb-4">
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Contact Email, WhatsApp & Social Media Links</h2>
+              <p class="text-sm text-muted">Changes here immediately update the floating WhatsApp widget, Contact page, Hero bar, and Footer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <label class="block font-mono text-xs text-muted uppercase mb-1.5">Primary Contact Email</label>
+                <input id="adminEmail" type="email" required value="${c.email}" class="w-full px-4 py-3 rounded-xl bg-obsidian border adaptive-border text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted uppercase mb-1.5">Privacy Compliance Email</label>
+                <input id="adminPrivEmail" type="email" required value="${c.privacyEmail}" class="w-full px-4 py-3 rounded-xl bg-obsidian border adaptive-border text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted uppercase mb-1.5">WhatsApp Number (Country Code + Digits)</label>
+                <input id="adminWaNum" type="text" required value="${c.whatsappNumber}" placeholder="923001234567" class="w-full px-4 py-3 rounded-xl bg-obsidian border adaptive-border text-sm font-mono font-bold text-emerald-600" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+              <div class="p-4 rounded-2xl bg-obsidian border adaptive-border space-y-2">
+                <p class="font-mono text-xs text-acid font-bold">X (TWITTER)</p>
+                <input id="adminXUrl" type="url" value="${c.xUrl}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="URL" />
+                <input id="adminXHandle" type="text" value="${c.xHandle}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="@handle" />
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian border adaptive-border space-y-2">
+                <p class="font-mono text-xs text-acid font-bold">INSTAGRAM</p>
+                <input id="adminIgUrl" type="url" value="${c.instagramUrl}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="URL" />
+                <input id="adminIgHandle" type="text" value="${c.instagramHandle}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="@handle" />
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian border adaptive-border space-y-2">
+                <p class="font-mono text-xs text-acid font-bold">FACEBOOK</p>
+                <input id="adminFbUrl" type="url" value="${c.facebookUrl}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="URL" />
+                <input id="adminFbHandle" type="text" value="${c.facebookHandle}" class="w-full px-3 py-2 rounded-xl bg-surface border adaptive-border text-xs" placeholder="Page Name" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-8 py-4 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Save Contact & Social Links →</button>
+          </form>
+        `;
+      }
+
+      if (tab === 'security') {
+        const creds = getAdminCredentials();
+        return `
+          <div class="max-w-xl space-y-5">
+            <div>
+              <span class="font-mono text-xs text-acid uppercase">// ADMIN CREDENTIALS</span>
+              <h2 class="font-display font-extrabold text-2xl mt-1">Change Admin Username & Password</h2>
+              <p class="text-sm text-muted mt-1">Update your default login credentials before deploying your website to live hosting.</p>
+            </div>
+            <form onsubmit="handleUpdateAdminCredentials(event)" class="space-y-4 p-6 rounded-2xl bg-obsidian border adaptive-border">
+              <div>
+                <label class="block font-mono text-xs text-muted uppercase mb-1">New Admin Username</label>
+                <input id="newAdminUser" type="text" required value="${creds.username}" class="w-full px-4 py-3 rounded-xl bg-surface border adaptive-border text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted uppercase mb-1">New Admin Password</label>
+                <input id="newAdminPass" type="password" required minlength="6" placeholder="Enter strong password" class="w-full px-4 py-3 rounded-xl bg-surface border adaptive-border text-sm" />
+              </div>
+              <button type="submit" class="px-6 py-3.5 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Update Login Credentials</button>
+            </form>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // 6. ADMIN CRUD HANDLERS, IMAGE UPLOADER & ZIP GENERATOR
+    // =========================================================================
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminLoginUser').value.trim();
+      const p = document.getElementById('adminLoginPass').value;
+      const creds = getAdminCredentials();
+
+      if (u === creds.username && p === creds.password) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        document.getElementById('barbaContainer').innerHTML = renderAdminPage();
+        showToast('Welcome back to Optix Control Panel!');
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById('barbaContainer').innerHTML = renderAdminPage();
+      showToast('Logged out of Admin Panel.');
+    }
+
+    function switchAdminTab(tabId) {
+      activeAdminTab = tabId;
+      document.getElementById('barbaContainer').innerHTML = renderAdminPage();
+    }
+
+    function selectSiteTheme(themeId) {
+      SITE_DATA.activeTheme = themeId;
+      saveSiteData(`Theme switched to ${COLOR_THEMES[themeId].name}!`);
+      if (currentRoute === '/admin') {
+        document.getElementById('barbaContainer').innerHTML = renderAdminPage();
+      }
+    }
+
+    function handleImageUpload(event, callback) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        callback(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAllPageText(e) {
+      e.preventDefault();
+      SITE_DATA.pages.home.heroLine1 = document.getElementById('editHomeL1').value;
+      SITE_DATA.pages.home.heroLine2 = document.getElementById('editHomeL2').value;
+      SITE_DATA.pages.home.heroLine3 = document.getElementById('editHomeL3').value;
+      SITE_DATA.pages.home.heroSubtitle = document.getElementById('editHomeSub').value;
+
+      SITE_DATA.pages.about.headline = document.getElementById('editAboutHead').value;
+      SITE_DATA.pages.about.intro = document.getElementById('editAboutIntro').value;
+      SITE_DATA.pages.about.heroImage = document.getElementById('editAboutImg').value;
+
+      SITE_DATA.pages.services.headline = document.getElementById('editSrvHead').value;
+      SITE_DATA.pages.services.intro = document.getElementById('editSrvIntro').value;
+
+      SITE_DATA.pages.contact.headline = document.getElementById('editContactHead').value;
+      SITE_DATA.pages.contact.intro = document.getElementById('editContactIntro').value;
+
+      SITE_DATA.pages.privacy.sections.forEach((sec, idx) => {
+        const tEl = document.getElementById(`editPrivTitle-${idx}`);
+        const bEl = document.getElementById(`editPrivBody-${idx}`);
+        if (tEl) sec.title = tEl.value;
+        if (bEl) sec.body = bEl.value;
+      });
+
+      saveSiteData('All page text & images updated live!');
+    }
+
+    function addNewService() {
+      const nextNum = String(SITE_DATA.services.length + 1).padStart(2, '0');
+      SITE_DATA.services.push({
+        id: 'srv-' + Date.now(),
+        num: nextNum,
+        title: 'New Growth Marketing Service',
+        tagline: 'High-impact execution tailored to your brand.',
+        description: 'Custom strategy, creative production, and weekly optimization sprints.',
+        deliverables: ['Dedicated Strategy Pod', 'Weekly Reporting', 'Custom Creative Assets'],
+        timeline: '4 – 6 Weeks',
+        basePrice: 7500
+      });
+      saveSiteData('New service added!');
+      switchAdminTab('services');
+    }
+
+    function deleteService(idx) {
+      if (SITE_DATA.services.length <= 1) {
+        showToast('At least one service must remain active.');
+        return;
+      }
+      SITE_DATA.services.splice(idx, 1);
+      SITE_DATA.services.forEach((s, i) => { s.num = String(i + 1).padStart(2, '0'); });
+      saveSiteData('Service removed.');
+      switchAdminTab('services');
+    }
+
+    function addNewProject() {
+      SITE_DATA.projects.unshift({
+        id: 'proj-' + Date.now(),
+        title: 'NEW CLIENT CAMPAIGN',
+        client: 'Brand Partner',
+        category: 'Performance Ads',
+        year: '2026',
+        metric: '+250% Growth',
+        secondaryMetric: 'Verified Case Study',
+        featured: true,
+        tags: ['Paid Media', 'Brand Strategy'],
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+        summary: 'Full-funnel digital transformation and high-converting campaign architecture.',
+        challenge: 'Scaling qualified customer acquisition while strengthening brand equity.',
+        solution: 'Deployed high-velocity creative testing paired with a conversion-engineered landing experience.',
+        results: ['+250% revenue lift in 90 days', '4.4x blended ROAS']
+      });
+      saveSiteData('New portfolio project added!');
+      switchAdminTab('projects');
+    }
+
+    function deleteProject(idx) {
+      SITE_DATA.projects.splice(idx, 1);
+      saveSiteData('Portfolio project removed.');
+      switchAdminTab('projects');
+    }
+
+    function addNewTeamMember() {
+      const id = 'member-' + Date.now();
+      SITE_DATA.team.push({
+        id,
+        name: 'New Specialist',
+        role: 'Senior Growth & Creative Lead',
+        department: 'Digital Strategy',
+        location: 'Dubai / Remote',
+        experience: '7+ Years',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80',
+        quote: 'Precision strategy and bold design create unfair market advantages.',
+        bio: 'Dedicated digital marketing specialist driving measurable brand and revenue growth.',
+        specialties: ['Paid Growth', 'Brand Strategy', 'Conversion Design'],
+        awards: ['Optix Excellence Award'],
+        metrics: [
+          { label: 'Campaigns Led', value: '30+' },
+          { label: 'Avg ROAS', value: '4.1x' },
+          { label: 'Client Satisfaction', value: '99%' }
+        ],
+        portfolioProjects: [
+          {
+            title: 'Flagship Brand Scale Campaign',
+            role: 'Lead Strategist',
+            year: '2026',
+            impact: '+210% Lead Growth',
+            image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+            description: 'End-to-end digital campaign strategy and creative direction.'
+          }
+        ]
+      });
+      saveSiteData('New team specialist added!');
+      switchAdminTab('team');
+    }
+
+    function deleteTeamMember(idx) {
+      SITE_DATA.team.splice(idx, 1);
+      saveSiteData('Team member removed.');
+      switchAdminTab('team');
+    }
+
+    function addNewAward() {
+      SITE_DATA.awards.unshift({
+        id: 'aw-' + Date.now(),
+        year: '2026',
+        title: 'New Industry Excellence Award',
+        org: 'Global Digital Awards',
+        project: 'Optix Client Campaign'
+      });
+      saveSiteData('Award added!');
+      switchAdminTab('awards');
+    }
+
+    function deleteAward(idx) {
+      SITE_DATA.awards.splice(idx, 1);
+      saveSiteData('Award removed.');
+      switchAdminTab('awards');
+    }
+
+    function saveContactAndSocials(e) {
+      e.preventDefault();
+      SITE_DATA.contact.email = document.getElementById('adminEmail').value.trim();
+      SITE_DATA.contact.privacyEmail = document.getElementById('adminPrivEmail').value.trim();
+      SITE_DATA.contact.whatsappNumber = document.getElementById('adminWaNum').value.replace(/[^0-9]/g, '');
+      SITE_DATA.contact.xUrl = document.getElementById('adminXUrl').value.trim();
+      SITE_DATA.contact.xHandle = document.getElementById('adminXHandle').value.trim();
+      SITE_DATA.contact.instagramUrl = document.getElementById('adminIgUrl').value.trim();
+      SITE_DATA.contact.instagramHandle = document.getElementById('adminIgHandle').value.trim();
+      SITE_DATA.contact.facebookUrl = document.getElementById('adminFbUrl').value.trim();
+      SITE_DATA.contact.facebookHandle = document.getElementById('adminFbHandle').value.trim();
+      saveSiteData('Contact info, WhatsApp & social links updated live!');
+    }
+
+    function handleUpdateAdminCredentials(e) {
+      e.preventDefault();
+      const newUser = document.getElementById('newAdminUser').value.trim();
+      const newPass = document.getElementById('newAdminPass').value;
+      if (!newUser || newPass.length < 6) return;
+      localStorage.setItem(AUTH_CREDS_KEY, JSON.stringify({ username: newUser, password: newPass, isDefault: false }));
+      showToast('Admin username & password updated!');
+    }
+
+    // =========================================================================
+    // 7. BARBA.JS-STYLE SPA ROUTER & CURTAIN WIPE TRANSITION ENGINE
+    // =========================================================================
+    let isTransitioning = false;
+    let currentRoute = '';
+
+    function parseHashRoute() {
+      const rawHash = window.location.hash || '';
+      const cleaned = rawHash.replace(/^#/, '').split('?')[0].trim();
+      if (!cleaned) return '/';
+      return cleaned.startsWith('/') ? cleaned : '/' + cleaned;
+    }
+
+    function renderRouteImmediate(route) {
+      const container = document.getElementById('barbaContainer');
+      if (!container) return;
+      currentRoute = route;
+      container.classList.remove('is-transitioning');
+      container.innerHTML = resolvePageHTML(route);
+      updateActiveNavLinks(route);
+      initScrollReveal();
+      initCounters();
+      bindCursorTargets();
+    }
+
+    function getRouteLabel(route) {
+      if (route === '/' || route === '') return 'OPTIX // HOME';
+      if (route === '/about') return 'OPTIX // ABOUT US';
+      if (route === '/services') return 'OPTIX // SERVICES';
+      if (route === '/work') return 'OPTIX // PORTFOLIO';
+      if (route === '/team') return 'OPTIX // COLLECTIVE';
+      if (route === '/privacy') return 'OPTIX // PRIVACY POLICY';
+      if (route === '/admin') return 'OPTIX // ADMIN PORTAL';
+      if (route.startsWith('/team/')) {
+        const slug = route.replace('/team/', '');
+        const member = SITE_DATA.team.find(m => m.id === slug);
+        return member ? `PORTFOLIO // ${member.name.toUpperCase()}` : 'OPTIX // PORTFOLIO';
+      }
+      if (route === '/contact') return 'OPTIX // CONTACT US';
+      return 'OPTIX // DIGITAL';
+    }
+
+    function resolvePageHTML(route) {
+      if (route === '/' || route === '') return renderHomePage();
+      if (route === '/about') return renderAboutPage();
+      if (route === '/services') return renderServicesPage();
+      if (route === '/work') return renderWorkPage();
+      if (route === '/team') return renderTeamPage();
+      if (route === '/privacy') return renderPrivacyPage();
+      if (route === '/admin') return renderAdminPage();
+      if (route.startsWith('/team/')) {
+        const memberId = route.replace('/team/', '');
+        return renderIndividualPortfolioPage(memberId);
+      }
+      if (route === '/contact') return renderContactPage();
+      return renderHomePage();
+    }
+
+    function updateActiveNavLinks(route) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const target = link.getAttribute('data-route');
+        const isActive = target === route || (target === '/team' && route.startsWith('/team/'));
+        if (isActive) {
+          link.classList.add('brand-cta-btn', 'text-white', 'font-bold');
+          link.classList.remove('text-[#FDEFE6]/80', 'hover:text-acid');
+        } else {
+          link.classList.remove('brand-cta-btn', 'text-white', 'font-bold');
+          link.classList.add('text-[#FDEFE6]/80', 'hover:text-acid');
+        }
+      });
+    }
+
+    function navigateTo(route, pushHash = true) {
+      if (!route.startsWith('/')) route = '/' + route;
+      if (route === currentRoute || isTransitioning) {
+        closeMobileMenu();
+        return;
+      }
+
+      isTransitioning = true;
+      closeMobileMenu();
+
+      const curtain = document.getElementById('barbaCurtain');
+      const loader = document.getElementById('barbaLoader');
+      const loaderText = document.getElementById('barbaLoaderText');
+      const container = document.getElementById('barbaContainer');
+
+      if (!curtain || !loader || !loaderText || !container) {
+        if (pushHash) {
+          window.location.hash = '#' + route;
+        }
+        renderRouteImmediate(route);
+        isTransitioning = false;
+        return;
+      }
+
+      loaderText.textContent = getRouteLabel(route);
+
+      curtain.classList.remove('leaving');
+      curtain.classList.add('entering');
+      container.classList.add('is-transitioning');
+
+      setTimeout(() => {
+        loader.classList.add('visible');
+      }, 220);
+
+      setTimeout(() => {
+        currentRoute = route;
+        if (pushHash) {
+          window.location.hash = '#' + route;
+        }
+        container.innerHTML = resolvePageHTML(route);
+        updateActiveNavLinks(route);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        initScrollReveal();
+        initCounters();
+        bindCursorTargets();
+
+        loader.classList.remove('visible');
+        curtain.classList.remove('entering');
+        curtain.classList.add('leaving');
+        container.classList.remove('is-transitioning');
+
+        setTimeout(() => {
+          curtain.classList.remove('leaving');
+          isTransitioning = false;
+        }, 620);
+      }, 640);
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-route]');
+      if (link) {
+        e.preventDefault();
+        const route = link.getAttribute('data-route');
+        navigateTo(route, true);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashRoute = parseHashRoute();
+      if (hashRoute !== currentRoute) {
+        renderRouteImmediate(hashRoute);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const hashRoute = parseHashRoute();
+      if (hashRoute !== currentRoute) {
+        renderRouteImmediate(hashRoute);
+      }
+    });
+
+    // Private Keyboard Shortcut for Admin Access (Ctrl+Shift+A or Cmd+Shift+A)
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        navigateTo('/admin', true);
+      }
+    });
+
+    // =========================================================================
+    // 8. INTERACTIVE FEATURES (WHATSAPP, SCROLL CUE, MODALS, ESTIMATOR)
+    // =========================================================================
+    function scrollToExplore() {
+      const target = document.getElementById('homeMetricsSection');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleWhatsAppWidget() {
+      const popup = document.getElementById('waChatPopup');
+      popup.classList.toggle('hidden');
+    }
+
+    function setWaPreset(text) {
+      const input = document.getElementById('waMessageInput');
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function launchWhatsAppChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('waMessageInput');
+      const msg = encodeURIComponent((input && input.value.trim()) || 'Hello Optix Digital! I would like to inquire about your digital marketing services.');
+      const waNum = (SITE_DATA.contact.whatsappNumber || '923001234567').replace(/[^0-9]/g, '');
+      window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    let mobileMenuOpen = false;
+
+    function closeMobileMenu() {
+      mobileMenuOpen = false;
+      mobileMenuOverlay.style.transform = 'translateY(-100%)';
+      document.getElementById('burgerTop').style.transform = 'none';
+      document.getElementById('burgerMid').style.opacity = '1';
+      document.getElementById('burgerBot').style.transform = 'none';
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuOpen = !mobileMenuOpen;
+      if (mobileMenuOpen) {
+        mobileMenuOverlay.style.transform = 'translateY(0%)';
+        document.getElementById('burgerTop').style.transform = 'translateY(8px) rotate(45deg)';
+        document.getElementById('burgerMid').style.opacity = '0';
+        document.getElementById('burgerBot').style.transform = 'translateY(-8px) rotate(-45deg)';
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    function openCaseModal(caseId) {
+      const item = SITE_DATA.projects.find(c => c.id === caseId);
+      if (!item) return;
+
+      const modal = document.getElementById('projectModal');
+      const body = document.getElementById('projectModalBody');
+
+      body.innerHTML = `
+        <div class="space-y-6 clear-both pt-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-3.5 py-1 rounded-full brand-cta-btn font-mono text-xs font-bold">${item.metric}</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs">${item.category} • ${item.year}</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-offwhite">${item.title}</h2>
+          <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-[#0E0E0E] border adaptive-border">
+            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-obsidian border adaptive-border">
+              <h4 class="font-mono text-xs text-acid uppercase mb-2">// THE CHALLENGE</h4>
+              <p class="text-sm text-offwhite/85 leading-relaxed">${item.challenge}</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian border adaptive-border">
+              <h4 class="font-mono text-xs text-acid uppercase mb-2">// OPTIX EXECUTION</h4>
+              <p class="text-sm text-offwhite/85 leading-relaxed">${item.solution}</p>
+            </div>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/30">
+            <h4 class="font-mono text-xs text-acid uppercase mb-3">// VERIFIED BUSINESS IMPACT</h4>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${(item.results || []).map(r => `<li class="text-sm font-medium flex items-start gap-2"><span class="text-acid">✓</span><span>${r}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openMemberProjectModal(memberId, projIndex) {
+      const member = SITE_DATA.team.find(m => m.id === memberId);
+      if (!member) return;
+      const proj = member.portfolioProjects[projIndex];
+      if (!proj) return;
+
+      const modal = document.getElementById('projectModal');
+      const body = document.getElementById('projectModalBody');
+
+      body.innerHTML = `
+        <div class="space-y-6 clear-both pt-2">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-3.5 py-1 rounded-full brand-cta-btn font-mono text-xs font-bold">${proj.impact}</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs">${member.name} • ${proj.role}</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-offwhite">${proj.title}</h2>
+          <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-[#0E0E0E] border adaptive-border">
+            <img src="${proj.image}" alt="${proj.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+          <p class="text-base text-offwhite/85 leading-relaxed">${proj.description}</p>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4 border-t adaptive-border">
+            <span class="font-mono text-xs text-muted">YEAR: ${proj.year} // OPTIX ARCHIVE</span>
+            <a href="#/contact" onclick="closeModal()" data-route="/contact" class="px-6 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Request Similar Scope →</a>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openShowreelModal() {
+      const modal = document.getElementById('projectModal');
+      const body = document.getElementById('projectModalBody');
+
+      body.innerHTML = `
+        <div class="space-y-6 clear-both pt-2">
+          <span class="px-3.5 py-1 rounded-full brand-cta-btn font-mono text-xs font-bold">2025—2026 AGENCY ANTHOLOGY</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-offwhite">OPTIX DIGITAL // MOTION & GROWTH REEL</h2>
+          <div class="aspect-video rounded-2xl bg-[#0E0E0E] text-[#FDEFE6] border border-acid/40 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+            <div class="w-24 h-24 rounded-full border-2 border-acid flex items-center justify-center animate-spin-slow mb-6">
+              <div class="w-4 h-4 rounded-full bg-acid"></div>
+            </div>
+            <p class="font-display font-extrabold text-2xl sm:text-3xl max-w-lg">140+ BRANDS • $85M+ REVENUE • 26 GLOBAL AWARDS</p>
+            <p class="font-mono text-xs text-acid mt-3 uppercase tracking-widest">PAID SOCIAL • BRAND ARCHITECTURE • WEB ENGINEERING • SEO</p>
+          </div>
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <p class="text-sm text-muted">Explore full breakdowns of every featured campaign in our Portfolio archive.</p>
+            <a href="#/work" onclick="closeModal()" data-route="/work" class="px-6 py-3 rounded-full brand-cta-btn font-display font-bold text-xs uppercase tracking-wider">Explore All Work →</a>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('closeProjectModal').addEventListener('click', closeModal);
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeModal();
+    });
+
+    function filterWorkGrid(category, btn) {
+      document.querySelectorAll('.work-filter-btn').forEach(b => {
+        b.classList.remove('brand-cta-btn', 'font-bold');
+        b.classList.add('glass-card', 'text-offwhite');
+      });
+      btn.classList.add('brand-cta-btn', 'font-bold');
+      btn.classList.remove('glass-card', 'text-offwhite');
+
+      document.querySelectorAll('.work-card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        card.style.display = (category === 'All' || cardCat === category) ? 'block' : 'none';
+      });
+    }
+
+    function toggleServiceAccordion(idx) {
+      const body = document.getElementById(`srvBody-${idx}`);
+      const icon = document.getElementById(`srvIcon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-45');
+    }
+
+    let selectedEstimatorIndices = new Set([0, 2]);
+    function toggleEstimatorService(idx) {
+      const btn = document.querySelector(`[data-est-idx="${idx}"]`);
+      if (selectedEstimatorIndices.has(idx)) {
+        if (selectedEstimatorIndices.size > 1) {
+          selectedEstimatorIndices.delete(idx);
+          btn.classList.remove('bg-acid', 'text-white', 'border-acid', 'font-bold');
+          btn.classList.add('bg-[#1A1A1A]', 'text-[#FDEFE6]', 'border-white/15');
+        }
+      } else {
+        selectedEstimatorIndices.add(idx);
+        btn.classList.add('bg-acid', 'text-white', 'border-acid', 'font-bold');
+        btn.classList.remove('bg-[#1A1A1A]', 'text-[#FDEFE6]', 'border-white/15');
+      }
+
+      let total = 0;
+      selectedEstimatorIndices.forEach(i => {
+        if (SITE_DATA.services[i]) total += Number(SITE_DATA.services[i].basePrice || 0);
+      });
+      const upper = Math.round(total * 1.22);
+      const count = selectedEstimatorIndices.size;
+
+      document.getElementById('estCount').textContent = `${count} Module${count > 1 ? 's' : ''}`;
+      document.getElementById('estPrice').textContent = `$${total.toLocaleString()} – $${upper.toLocaleString()}`;
+      document.getElementById('estTimeline').textContent = `${4 + count * 2} – ${6 + count * 3} Weeks (Parallel Pods)`;
+    }
+
+    function selectBudgetPill(btn) {
+      document.querySelectorAll('.budget-pill').forEach(b => {
+        b.classList.remove('brand-cta-btn', 'font-bold');
+        b.classList.add('bg-obsidian', 'text-offwhite', 'adaptive-border');
+      });
+      btn.classList.add('brand-cta-btn', 'font-bold');
+      btn.classList.remove('bg-obsidian', 'text-offwhite', 'adaptive-border');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('optixContactForm').classList.add('hidden');
+      document.getElementById('contactSuccessBox').classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('optixContactForm').reset();
+      document.getElementById('contactSuccessBox').classList.add('hidden');
+      document.getElementById('optixContactForm').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. CUSTOM INTERACTIVE CURSOR & SCROLL ANIMATIONS
+    // =========================================================================
+    const cursor = document.getElementById('customCursor');
+
+    window.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    function bindCursorTargets() {
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const type = el.getAttribute('data-cursor');
+          if (type === 'label') {
+            cursor.classList.remove('cursor-link');
+            cursor.classList.add('cursor-label');
+            cursor.textContent = el.getAttribute('data-cursor-text') || 'VIEW';
+          } else {
+            cursor.classList.remove('cursor-label');
+            cursor.classList.add('cursor-link');
+            cursor.textContent = '';
+          }
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('cursor-link', 'cursor-label');
+          cursor.textContent = '';
+        });
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    }
+
+    function initCounters() {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = (target * eased).toFixed(decimals);
+          counter.textContent = current;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    // =========================================================================
+    // 10. INITIAL BOOTSTRAP
+    // =========================================================================
+    function bootstrapOptixApp() {
+      try {
+        applyTheme(SITE_DATA.activeTheme);
+        renderBrandChrome();
+        const initialRoute = parseHashRoute();
+        renderRouteImmediate(initialRoute);
+      } catch (err) {
+        const container = document.getElementById('barbaContainer');
+        if (container) {
+          container.innerHTML = `<div class="max-w-3xl mx-auto my-12 p-6 rounded-2xl bg-[#0E0E0E] text-[#FDEFE6] font-mono text-xs">Render fallback active: ${err.message}</div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootstrapOptixApp);
+    } else {
+      bootstrapOptixApp();
+    }
+  </script>
+</body>
+</html>
